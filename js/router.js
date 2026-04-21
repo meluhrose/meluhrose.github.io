@@ -2,7 +2,7 @@ import {registerPage} from "./pages/register.js";
 import {loginPage} from "./pages/login.js";
 import {listingsPage} from "./pages/listings.js";
 import {createPage} from "./pages/create.js";
-import {listingDetailsPage} from "./pages/listingDetails.js";
+import {listingDetailsPage} from "./pages/listingDetail.js";
 import {profilePage} from "./pages/profile.js";
 
 export function router() {
@@ -11,8 +11,7 @@ export function router() {
         registerPage();
     } else if (hash === "#/login") {
         loginPage();
-    }
-    if (hash === "#/listings") {
+    } else if (hash === "#/listings") {
         listingsPage();
     } else if (hash === "#/create") {
         createPage();
@@ -23,6 +22,3 @@ export function router() {
         profilePage();
     }
 }
-
-window.addEventListener("hashchange", router);
-window.addEventListener("load", router);

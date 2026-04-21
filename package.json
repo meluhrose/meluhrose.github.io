@@ -1,0 +1,14 @@
+{
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.2.3",
+    "autoprefixer": "^10.5.0",
+    "postcss": "^8.5.10",
+    "tailwindcss": "^4.2.3"
+  },
+    "scripts": {
+  "dev": "npx @tailwindcss/cli -i css/input.css -o css/output.css --watch",
+  "build": "npx @tailwindcss/cli -i css/input.css -o css/output.css"
+}
+
+  }
+  

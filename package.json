@@ -5,10 +5,13 @@
     "postcss": "^8.5.10",
     "tailwindcss": "^4.2.3"
   },
-    "scripts": {
-  "dev": "npx @tailwindcss/cli -i css/input.css -o css/output.css --watch",
-  "build": "npx @tailwindcss/cli -i css/input.css -o css/output.css"
-}
-
+  "scripts": {
+    "dev": "npx @tailwindcss/cli -i css/input.css -o css/output.css --watch",
+    "build": "npx @tailwindcss/cli -i css/input.css -o css/output.css"
+  },
+  "dependencies": {
+    "husky": "^9.1.7",
+    "prettier": "^3.8.3",
+    "watch": "^0.13.0"
   }
-  
+}

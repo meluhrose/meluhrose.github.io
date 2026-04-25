@@ -2,15 +2,27 @@
 <html lang="en">
 
 <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
     <link href="css/output.css" rel="stylesheet">
 </head>
 <header>
-    <nav class="bg-gray-800 text-white p-4">
-        <ul class="flex space-x-4">
-            <li><a href="#/listings" class="hover:text-gray-400">Listings</a></li>
-            <li><a href="#/login" class="hover:text-gray-400">Login</a></li>
-            <li><a href="#/register" class="hover:text-gray-400">Register</a></li>
-        </ul>
+    <nav class="p-4">
+        <div class="flex items-center justify-between">
+            <a href="#/listings" class="block">
+                <img src="assets/Crypt-logo.jpg" alt="Crypt Logo">
+            </a>
+
+            <div class="flex items-center gap-4">
+                <button class="login-button font-syncopate">
+                    <a href="#/login">LOGIN</a>
+                </button>
+                <button class="cta-button">
+                    <a href="#/register">REGISTER</a>
+                </button>
+            </div>
+        </div>
     </nav>
 
 </header>

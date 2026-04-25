@@ -2,8 +2,8 @@ import { loginUser } from "../api/auth.js";
 
 export function loginPage() {
 	const app = document.getElementById("app");
-	app.innerHTML = `<div class="flex flex-col items-center m-60 mx-auto p-5 bg-white border-radius rounded-xl shadow max-w-md">
-<h1 class="text-2xl font-family-syncopate font-bold mb-4">Login</h1>
+	app.innerHTML = `<div class="container flex flex-col items-center m-60 mx-auto p-5 bg-white border-radius rounded-xl shadow max-w-md">
+<h1 class="text-2xl font-syncopate font-bold mb-4">Login</h1>
     <form id="login-form" class="space-y-4">
         <label for="email" class="block">Email:</label>
         <input type="email" id="email" name="email" placeholder="jane.doe@stud.noroff.no" required class="w-full p-2 border border-gray-300 border-radius rounded-xl">

@@ -20,5 +20,7 @@ export function router() {
         listingDetailsPage(id);
     } else if (hash === "#/profile") {
         profilePage();
+    } else {
+        listingsPage();
     }
 }

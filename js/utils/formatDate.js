@@ -23,7 +23,7 @@ export function startCountdown(endDate, elementId = "countdown") {
     const minutes = Math.floor((distance / (1000 * 60)) % 60);
     const seconds = Math.floor((distance / 1000) % 60);
 
-    countdownElement.textContent = `Ends in ${days}d ${hours}h ${minutes}m ${seconds}s`;
+    countdownElement.textContent = `Ends in ${days} days ${hours} hrs. ${minutes} min. ${seconds} sec.`;
   }
 
   const intervalId = setInterval(updateCountdown, 1000);

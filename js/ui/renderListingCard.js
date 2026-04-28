@@ -6,9 +6,11 @@ export function renderListingCard(listing) {
   const alt = listing.media?.[0]?.alt || listing.title;
   const description = listing.description || "No description available.";
   const bids = listing._count?.bids ?? 0;
+  const renderIndex = listing._renderIndex ?? 0;
+  const category = listing.category ?? "other";
 
   return `
-    <div class="rounded-xl shadow overflow-hidden bg-white">
+    <div class="listing-item rounded-xl shadow overflow-hidden bg-white" data-title="${listing.title}" data-bids="${bids}" data-ends-at="${listing.endsAt}" data-index="${renderIndex}" data-category="${category}">
 
       <img src="${image}" alt="${alt}" 
         class="block w-full h-56 object-cover"

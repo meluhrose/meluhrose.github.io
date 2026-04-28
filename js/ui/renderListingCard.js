@@ -8,9 +8,11 @@ export function renderListingCard(listing) {
   const bids = listing._count?.bids ?? 0;
   const renderIndex = listing._renderIndex ?? 0;
   const category = listing.category ?? "other";
+  const hasCurrentBid = listing.currentBid !== null && listing.currentBid !== undefined;
+  const currentBidLabel = hasCurrentBid ? `${listing.currentBid} NOK` : "N/A";
 
   return `
-    <div class="listing-item rounded-xl shadow overflow-hidden bg-white" data-title="${listing.title}" data-bids="${bids}" data-ends-at="${listing.endsAt}" data-index="${renderIndex}" data-category="${category}">
+    <a href="#/listing/${listing.id}" class="listing-item block cursor-pointer rounded-xl shadow overflow-hidden bg-white" data-title="${listing.title}" data-bids="${bids}" data-ends-at="${listing.endsAt}" data-index="${renderIndex}" data-category="${category}">
 
       <img src="${image}" alt="${alt}" 
         class="block w-full h-56 object-cover"
@@ -25,7 +27,7 @@ export function renderListingCard(listing) {
         <div>
           Current Bid 
           <span class="primary-color text-lg font-bold block text-left">
-            ${listing.currentBid ?? "N/A"} NOK
+            ${currentBidLabel}
           </span>
         </div>
 
@@ -41,6 +43,6 @@ export function renderListingCard(listing) {
       </div>
         </div>
 
-    </div>
+    </a>
   `;
 }

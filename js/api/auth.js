@@ -1,5 +1,5 @@
 import { API_BASE } from "../config.js";
-import { saveToken } from "../utils/storage.js";
+import { saveToken, saveUser } from "../utils/storage.js";
 
 export async function registerUser({name, email, password}) {
     const response = await fetch(`${API_BASE}/auth/register`, {
@@ -26,8 +26,9 @@ export async function loginUser({email, password}) {
     });
     const data = await response.json();
     if (!response.ok) {
-        throw new Error(data.errors?.[0]?.message || "Failed to login");
+        throw new Error(data.errors?.[0]?.message || data.message || "Failed to login");
     }
     saveToken(data.data.accessToken);
+    saveUser(data.data);
     return data;
 }

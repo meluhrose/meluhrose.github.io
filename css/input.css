@@ -114,6 +114,20 @@ input:focus, select:focus, textarea:focus {
     background-color: #77C0D9;
 }
 
+.profile-avatar {
+    box-shadow: 0 0 0 2px rgba(119, 192, 217, 0.45), 0 4px 10px rgba(119, 192, 217, 0.35);
+}
+
+.profile-menu-item {
+    color: #051F26;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.profile-menu-item:hover {
+    background-color: #77C0D9;
+    color: #051F26;
+}
+
 .search-wrapper {
     display: flex;
     align-items: center;

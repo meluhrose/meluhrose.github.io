@@ -10,6 +10,10 @@ export function clearToken() {
     localStorage.removeItem("token");
 }
 
+export function clearUser() {
+    localStorage.removeItem("user");
+}
+
 export function saveUser(user) {
     localStorage.setItem("user", JSON.stringify(user));
 }

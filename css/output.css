@@ -200,11 +200,20 @@
   .top-8 {
     top: calc(var(--spacing) * 8);
   }
+  .top-full {
+    top: 100%;
+  }
+  .right-0 {
+    right: calc(var(--spacing) * 0);
+  }
   .left-0 {
     left: calc(var(--spacing) * 0);
   }
   .z-10 {
     z-index: 10;
+  }
+  .z-50 {
+    z-index: 50;
   }
   .order-1 {
     order: 1;
@@ -271,7 +280,6 @@
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
-    line-clamp: 2;
   }
   .block {
     display: block;
@@ -294,6 +302,9 @@
   .h-8 {
     height: calc(var(--spacing) * 8);
   }
+  .h-10 {
+    height: calc(var(--spacing) * 10);
+  }
   .h-20 {
     height: calc(var(--spacing) * 20);
   }
@@ -311,6 +322,9 @@
   }
   .w-8 {
     width: calc(var(--spacing) * 8);
+  }
+  .w-48 {
+    width: calc(var(--spacing) * 48);
   }
   .w-full {
     width: 100%;
@@ -454,6 +468,9 @@
   }
   .p-6 {
     padding: calc(var(--spacing) * 6);
+  }
+  .px-2 {
+    padding-inline: calc(var(--spacing) * 2);
   }
   .px-3 {
     padding-inline: calc(var(--spacing) * 3);
@@ -694,6 +711,17 @@ input:focus, select:focus, textarea:focus {
 }
 .login-button:hover {
   background-color: #77C0D9;
+}
+.profile-avatar {
+  box-shadow: 0 0 0 2px rgba(119, 192, 217, 0.45), 0 4px 10px rgba(119, 192, 217, 0.35);
+}
+.profile-menu-item {
+  color: #051F26;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.profile-menu-item:hover {
+  background-color: #77C0D9;
+  color: #051F26;
 }
 .search-wrapper {
   display: flex;

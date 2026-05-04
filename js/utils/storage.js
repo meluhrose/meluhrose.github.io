@@ -22,3 +22,15 @@ export function getUser() {
     const user = localStorage.getItem("user");
     return user ? JSON.parse(user) : null;
 }
+
+export function saveApiKey(key) {
+    localStorage.setItem("apiKey", key);
+}
+
+export function getApiKey() {
+    return localStorage.getItem("apiKey");
+}
+
+export function clearApiKey() {
+    localStorage.removeItem("apiKey");
+}

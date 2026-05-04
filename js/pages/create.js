@@ -1,4 +1,37 @@
+import { handleCreateListing } from "../events/listingEvents.js";
+
 export function createPage() {
 	const app = document.getElementById("app");
-	app.innerHTML = `<div><h1>Create Listing</h1></div>`;
+	app.innerHTML = `<div class="text-2xl font-syncopate font-bold text-center mb-4"><h1>Create Listing</h1></div>
+	<div class="container flex flex-col items-center m-10 mx-auto p-5 bg-white border-radius rounded-xl shadow max-w-md">
+	<form id="create-listing-form" class="space-y-4 w-full">
+		<label for="title" class="block font-bold">Title:</label>
+		<input type="text" id="title" name="title" placeholder="Enter listing title" required class="w-full p-2 border border-gray-300 border-radius rounded-3xl">
+		<label for="description" class="block font-bold">Description:</label>
+		<textarea id="description" name="description" placeholder="Enter listing description" required class="w-full p-2 border border-gray-300 border-radius rounded-3xl"></textarea>
+		<div class="flex justify-row items-center gap-5">
+		<div class="flex-1">
+			<label for="startingBid" class="block font-bold">Starting Bid (NOK):</label>
+			<input type="number" id="startingBid" name="startingBid" placeholder="Enter starting bid value" required class="w-full p-2 border border-gray-300 border-radius rounded-3xl">
+			</div>
+			<div class="flex-1 ml-4">
+			<label for="date" class="block font-bold">End Date:</label>
+			<input type="datetime-local" id="date" name="date" required class="w-full p-2 border border-gray-300 border-radius rounded-3xl font-muted-color">
+			</div>
+			</div>
+		<label class="block font-bold">Images:</label>
+		<div id="images-container" class="space-y-2">
+			<div class="flex gap-2 image-url-group">
+				<input type="url" placeholder="https://example.com/image.jpg" class="image-url flex-1 p-2 border border-gray-300 border-radius rounded-3xl">
+				<button type="button" class="remove-image-btn" style="width: auto; min-width: auto; height: auto; padding: 8px 16px; display: none;"></button>
+			</div>
+		</div>
+		<button type="button" id="add-image-btn" class="login-button font-syncopate">+ ADD IMAGE</button>
+		<button type="submit" class="cta-button w-full">CREATE</button>
+		<p id="error-message" class="text-sm text-center text-red-500"></p>
+	</form>
+</div>`;
+
+handleCreateListing();
+
 }

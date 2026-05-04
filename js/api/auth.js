@@ -1,5 +1,5 @@
 import { API_BASE } from "../config.js";
-import { saveToken, saveUser } from "../utils/storage.js";
+import { saveToken, saveUser, saveApiKey } from "../utils/storage.js";
 
 export async function registerUser({name, email, password}) {
     const response = await fetch(`${API_BASE}/auth/register`, {
@@ -30,5 +30,21 @@ export async function loginUser({email, password}) {
     }
     saveToken(data.data.accessToken);
     saveUser(data.data);
+
+// Save API key after login
+    const apiKeyResponse = await fetch(`${API_BASE}/auth/create-api-key`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${data.data.accessToken}`
+        },
+        body: JSON.stringify({ name: "default" })
+    });
+    const apiKeyData = await apiKeyResponse.json();
+    if (!apiKeyResponse.ok) {
+        throw new Error(apiKeyData.errors?.[0]?.message || apiKeyData.message || "Failed to create API key");
+    }
+    saveApiKey(apiKeyData.data.key);
+
     return data;
 }

@@ -1,5 +1,5 @@
 import { router } from "./router.js";
-import { clearToken, clearUser, getToken, getUser } from "./utils/storage.js";
+import { clearToken, clearUser, clearApiKey, getToken, getUser } from "./utils/storage.js";
 
 function closeProfileMenu() {
 	const profileMenu = document.getElementById("profile-menu");
@@ -51,6 +51,7 @@ function setupProfileMenuHandlers() {
 	logoutButton.onclick = () => {
 		clearToken();
 		clearUser();
+		clearApiKey();
 		closeProfileMenu();
 		updateNavbar();
 		window.location.hash = "#/login";

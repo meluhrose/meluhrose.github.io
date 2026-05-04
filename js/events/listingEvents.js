@@ -1,3 +1,87 @@
+import { createListing } from "../api/listings.js";
+
+export function handleCreateListing() {
+    const form = document.getElementById("create-listing-form");
+    const errorMessage = document.getElementById("error-message");
+    const imagesContainer = document.getElementById("images-container");
+    const addImageBtn = document.getElementById("add-image-btn");
+
+    if (!form || !imagesContainer) {
+        return;
+    }
+
+    // Add image URL input
+    if (addImageBtn) {
+        addImageBtn.addEventListener("click", (event) => {
+            event.preventDefault();
+            addImageInput();
+        });
+    }
+
+    function addImageInput() {
+        const group = document.createElement("div");
+        group.className = "flex gap-2 image-url-group";
+        group.innerHTML = `
+            <input type="url" placeholder="https://example.com/image.jpg" class="image-url flex-1 p-2 border border-gray-300 border-radius rounded-xl">
+            <button type="button" class="remove-image-btn login-button font-syncopate" style="width: auto; min-width: auto; height: auto; padding: 8px 16px;">X</button>
+        `;
+        imagesContainer.appendChild(group);
+
+        // Add remove functionality
+        group.querySelector(".remove-image-btn").addEventListener("click", (event) => {
+            event.preventDefault();
+            group.remove();
+            updateRemoveButtons();
+        });
+
+        updateRemoveButtons();
+    }
+
+    function updateRemoveButtons() {
+        const groups = imagesContainer.querySelectorAll(".image-url-group");
+        groups.forEach((group) => {
+            const btn = group.querySelector(".remove-image-btn");
+            btn.style.display = groups.length > 1 ? "block" : "none";
+        });
+    }
+
+    form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const title = form.querySelector("#title").value.trim();
+        const description = form.querySelector("#description").value.trim();
+        const endsAt = form.querySelector("#date").value;
+
+        if (!endsAt) {
+            if (errorMessage) errorMessage.textContent = "Please select an end date.";
+            return;
+        }
+
+        // Collect all image URLs
+        const imageInputs = imagesContainer.querySelectorAll(".image-url");
+        const media = Array.from(imageInputs)
+            .map((input) => input.value.trim())
+            .filter((url) => url)
+            .map((url) => ({ url, alt: title }));
+
+        const listingData = {
+            title,
+            description,
+            endsAt: new Date(endsAt).toISOString(),
+            media
+        };
+
+        try {
+            await createListing(listingData);
+            window.location.hash = "#/listings";
+        } catch (error) {
+            if (errorMessage) {
+                errorMessage.textContent = error.message || "Failed to create listing.";
+            }
+        }
+    });
+}
+
 export function searchListings() {
     const searchInput = document.getElementById("search-input");
 

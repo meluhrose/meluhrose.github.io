@@ -1,4 +1,13 @@
 import { API_BASE } from "../config.js";
+import { getToken, getApiKey } from "../utils/storage.js";
+
+function authHeaders() {
+  return {
+    "Content-Type": "application/json",
+    Authorization: `Bearer ${getToken()}`,
+    "X-Noroff-API-Key": getApiKey()
+  };
+}
 
 const CATEGORIES = ["electronics", "collectibles", "antiques", "art", "toys", "books", "music", "clothing", "other"];
 
@@ -52,6 +61,21 @@ export async function fetchListingById(id) {
 
   if (!response.ok) {
     throw new Error("Failed to fetch listing");
+  }
+
+  return response.json();
+}
+
+export async function createListing(listingData) {
+  const response = await fetch(`${API_BASE}/auction/listings`, {
+    method: "POST",
+    headers: authHeaders(),
+    body: JSON.stringify(listingData)
+  });
+
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => ({}));
+    throw new Error(errorData.errors?.[0]?.message || errorData.message || "Failed to create listing");
   }
 
   return response.json();

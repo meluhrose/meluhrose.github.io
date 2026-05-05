@@ -1,4 +1,4 @@
-import { createListing } from "../api/listings.js";
+import { createListing, updateListing } from "../api/listings.js";
 
 export function handleCreateListing() {
     const form = document.getElementById("create-listing-form");
@@ -23,7 +23,7 @@ export function handleCreateListing() {
         group.className = "flex gap-2 image-url-group";
         group.innerHTML = `
             <input type="url" placeholder="https://example.com/image.jpg" class="image-url flex-1 p-2 border border-gray-300 border-radius rounded-xl">
-            <button type="button" class="remove-image-btn login-button font-syncopate" style="width: auto; min-width: auto; height: auto; padding: 8px 16px;">X</button>
+            <button type="button" class="remove-image-btn font-muted-color font-syncopate" style="width: auto; min-width: auto; height: auto; padding: 8px 16px;">X</button>
         `;
         imagesContainer.appendChild(group);
 
@@ -81,6 +81,42 @@ export function handleCreateListing() {
         }
     });
 }
+
+export function editListing(id) {
+    const form = document.getElementById("edit-listing-form");
+
+    if (!form) {
+        return;
+    }
+    form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+            const title = form.querySelector("#title").value.trim();
+            const description = form.querySelector("#description").value.trim();
+            const endsAt = form.querySelector("#date").value;
+            const imageUrl = form.querySelector("#image").value.trim();
+
+            const listingData = {
+                title,
+                description,
+                endsAt: new Date(endsAt).toISOString(),
+                media: imageUrl ? [{ url: imageUrl, alt: title }] : []
+            };
+
+            try {
+                await updateListing(id, listingData);
+                window.location.hash = "#/listings";
+            } catch (error) {
+                const errorMessage = form.querySelector("#error-message");
+                if (errorMessage) {
+                    errorMessage.textContent = error.message || "Failed to update listing.";
+                }
+            }
+        });
+
+}
+
+
 
 export function searchListings() {
     const searchInput = document.getElementById("search-input");
@@ -241,3 +277,4 @@ export function clearSearch() {
     searchInput.value = "";
     searchInput.dispatchEvent(new Event("input"));
 }
+

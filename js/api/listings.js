@@ -80,3 +80,18 @@ export async function createListing(listingData) {
 
   return response.json();
 }
+
+export async function updateListing(id, listingData) {
+    const response = await fetch(`${API_BASE}/auction/listings/${id}`, {
+        method: "PUT",
+        headers: authHeaders(),
+        body: JSON.stringify(listingData)
+    });
+
+    if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(errorData.errors?.[0]?.message || errorData.message || "Failed to update listing");
+    }
+
+    return response.json();
+}

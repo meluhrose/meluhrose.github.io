@@ -5,6 +5,7 @@ import {createPage} from "./pages/create.js";
 import {listingDetailsPage} from "./pages/listingDetail.js";
 import {profilePage} from "./pages/profile.js";
 
+
 export function router() {
     const hash = window.location.hash;
     if (hash === "#/register") {
@@ -15,7 +16,12 @@ export function router() {
         listingsPage();
     } else if (hash === "#/create") {
         createPage();
-    } else if (hash.startsWith("#/listing/")) {
+    } 
+    else if (hash.startsWith("#/edit/")) {
+        const id = hash.split("/")[2];
+        createPage(id);
+    }
+    else if (hash.startsWith("#/listing/")) {
         const id = hash.split("/")[2];
         listingDetailsPage(id);
     } else if (hash === "#/profile") {

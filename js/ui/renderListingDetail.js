@@ -42,7 +42,7 @@ export function renderListingDetail(listing) {
         <div class="container border border-2 rounded-3xl border-gray-200 w-full p-6 flex flex-col order-2 lg:order-none lg:row-span-2">
           <h1 class="text-3xl font-bold font-primary mb-2">${listing.title}</h1>
 
-          ${isOwner ? `<button id="edit-listing-btn" type="button" class="login-button font-syncopate mb-4" style="width:auto;min-width:auto;height:auto;padding:8px 16px;font-size:14px;"><i class="fa-solid fa-pen-to-square mr-1"></i> Edit Listing</button>` : ""}
+          ${isOwner ? `<button id="edit-listing-btn" type="button" class="login-button font-syncopate mb-4" style="width:auto;min-width:auto;height:auto;padding:8px 16px;font-size:14px;"><i class="fa-solid fa-pen-to-square mr-1"></i> Edit Listing</button><button id="delete-listing-btn" type="button" class="login-button font-syncopate mb-4" style="width:auto;min-width:auto;height:auto;padding:8px 16px;font-size:14px;"><i class="fa-solid fa-trash mr-1"></i> Delete Listing</button>` : ""}
 
           <p class="font-secondary-color mb-4">${listing.description}</p>
 

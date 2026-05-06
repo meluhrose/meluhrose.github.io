@@ -1,6 +1,27 @@
 import { API_BASE } from "../config.js";
 import { getToken, getApiKey } from "../utils/storage.js";
 
+export async function deleteListing(id) {
+    const response = await fetch(`${API_BASE}/auction/listings/${id}`, {
+        method: "DELETE",
+        headers: {
+      Authorization: `Bearer ${getToken()}`,
+      "X-Noroff-API-Key": getApiKey(),
+        },
+    });
+
+    if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(errorData.errors?.[0]?.message || errorData.message || "Failed to delete listing");
+    }
+
+    if (response.status === 204) {
+      return null;
+    }
+
+    return response.json().catch(() => null);
+}
+
 function authHeaders() {
   return {
     "Content-Type": "application/json",
@@ -20,17 +41,15 @@ function assignCategory(listing) {
 }
 
 export async function fetchListings() {
-  const response = await fetch(`${API_BASE}/auction/listings?_bids=true`);
+  const response = await fetch(`${API_BASE}/auction/listings?_bids=true&_active=true`);
 
     if (!response.ok) {
         throw new Error(`Failed to fetch listings: ${response.status}`);
     }
 
     const data = await response.json();
-    const now = new Date();
 
     const activeListings = data.data
-      .filter((listing) => new Date(listing.endsAt) > now)
       .map((listing) => {
         const bids = Array.isArray(listing.bids) ? listing.bids : [];
         const highestBid = bids.reduce((max, bid) => {

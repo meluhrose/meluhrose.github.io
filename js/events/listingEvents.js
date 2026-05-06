@@ -1,4 +1,4 @@
-import { createListing, updateListing } from "../api/listings.js";
+import { createListing, updateListing, deleteListing } from "../api/listings.js";
 
 export function handleCreateListing() {
     const form = document.getElementById("create-listing-form");
@@ -278,3 +278,35 @@ export function clearSearch() {
     searchInput.dispatchEvent(new Event("input"));
 }
 
+export function initDeleteButtons(id) {
+    const deleteBtn = document.getElementById("delete-listing-btn");
+
+    if (!deleteBtn) {
+        return;
+    }
+
+    deleteBtn.addEventListener("click", async () => {
+        const confirmDelete = confirm("Are you sure you want to delete this listing?");
+
+        if (!confirmDelete) {
+            return;
+        }
+
+        deleteBtn.disabled = true;
+        deleteBtn.textContent = "Deleting...";
+
+        try {
+            await deleteListing(id);
+            window.location.hash = "#/listings";
+        } catch (error) {
+            console.error("Failed to delete listing:", error);
+            deleteBtn.disabled = false;
+            deleteBtn.innerHTML = '<i class="fa-solid fa-trash mr-1"></i> Delete Listing';
+            const app = document.getElementById("app");
+            const errEl = document.createElement("p");
+            errEl.className = "text-red-500 text-sm text-center mt-2";
+            errEl.textContent = error.message || "Failed to delete listing. Please try again.";
+            deleteBtn.insertAdjacentElement("afterend", errEl);
+        }
+    });
+}

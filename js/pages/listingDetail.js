@@ -1,6 +1,7 @@
 import { fetchListingById, updateListing } from "../api/listings.js";
 import { renderListingDetail } from "../ui/renderListingDetail.js";
 import { startCountdown } from "../utils/formatDate.js";
+import { initDeleteButtons } from "../events/listingEvents.js";
 
 function initListingGallery() {
   const mainImage = document.getElementById("listing-main-image");
@@ -124,6 +125,7 @@ export async function listingDetailsPage(id) {
     app.innerHTML = renderListingDetail(listing);
     initListingGallery();
     editListing(listing);
+    initDeleteButtons(listing.id);
     startCountdown(listing.endsAt, `countdown-${listing.id}`);
 
   } catch (error) {

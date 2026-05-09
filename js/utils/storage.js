@@ -12,10 +12,18 @@ export function clearToken() {
 
 export function clearUser() {
     localStorage.removeItem("user");
+
+    if (typeof window !== "undefined") {
+        window.dispatchEvent(new Event("user-updated"));
+    }
 }
 
 export function saveUser(user) {
     localStorage.setItem("user", JSON.stringify(user));
+
+    if (typeof window !== "undefined") {
+        window.dispatchEvent(new Event("user-updated"));
+    }
 }
 
 export function getUser() {

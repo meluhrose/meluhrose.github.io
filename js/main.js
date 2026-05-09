@@ -1,6 +1,8 @@
 import { router } from "./router.js";
 import { clearToken, clearUser, clearApiKey, getToken, getUser } from "./utils/storage.js";
 
+let hasBoundGlobalMenuClose = false;
+
 function closeProfileMenu() {
 	const profileMenu = document.getElementById("profile-menu");
 	const profileMenuButton = document.getElementById("profile-menu-button");
@@ -26,6 +28,17 @@ function setAvatar() {
 	profileAvatar.alt = user?.name ? `${user.name} avatar` : "Profile avatar";
 }
 
+function setBidCredits() {
+  const bidCreditsCount = document.getElementById("bid-credits-count");
+  const user = getUser();
+
+  if (!bidCreditsCount) {
+    return;
+  }
+
+  bidCreditsCount.textContent = user?.credits || "0";
+}
+
 function setupProfileMenuHandlers() {
 	const profileMenuButton = document.getElementById("profile-menu-button");
 	const profileMenu = document.getElementById("profile-menu");
@@ -42,11 +55,19 @@ function setupProfileMenuHandlers() {
 		profileMenuButton.setAttribute("aria-expanded", String(isHidden));
 	};
 
-	document.onclick = (event) => {
-		if (!profileMenu.classList.contains("hidden") && !profileMenu.contains(event.target)) {
-			closeProfileMenu();
-		}
-	};
+	if (!hasBoundGlobalMenuClose) {
+		document.addEventListener("click", (event) => {
+			if (
+	!profileMenu.classList.contains("hidden") &&
+	!profileMenu.contains(event.target) &&
+	!profileMenuButton.contains(event.target)
+) {
+	closeProfileMenu();
+}
+				closeProfileMenu();
+		}	);
+		hasBoundGlobalMenuClose = true;
+	}
 
 	logoutButton.onclick = () => {
 		clearToken();
@@ -72,19 +93,23 @@ function updateNavbar() {
 		userNav.classList.remove("hidden");
 		setAvatar();
 		setupProfileMenuHandlers();
+		setBidCredits();
 	} else {
 		guestNav.classList.remove("hidden");
 		userNav.classList.add("hidden");
+		setBidCredits();
 		closeProfileMenu();
 	}
 }
 
-window.addEventListener("load", () => {
+window.addEventListener("load", async () => {
+	await router();
 	updateNavbar();
-	router();
 });
 
-window.addEventListener("hashchange", () => {
+window.addEventListener("hashchange", async () => {
+	await router();
 	updateNavbar();
-	router();
 });
+
+window.addEventListener("user-updated", updateNavbar);

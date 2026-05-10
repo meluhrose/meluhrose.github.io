@@ -7,6 +7,7 @@ function authHeaders() {
   };
 
   const apiKey = getApiKey();
+
   if (apiKey) {
     headers["X-Noroff-API-Key"] = apiKey;
   }
@@ -23,13 +24,17 @@ export async function fetchProfile(name) {
   );
 
   if (!response.ok) {
-    throw new Error("Failed to fetch profile");
+    const error = await response.json();
+
+    throw new Error(
+      error.errors?.[0]?.message || "Failed to fetch profile"
+    );
   }
 
   return response.json();
 }
 
-export async function updateProfile(name, body) {
+export async function updateProfile(name, profileData) {
   const response = await fetch(
     `${API_BASE}/auction/profiles/${encodeURIComponent(name)}`,
     {
@@ -38,12 +43,16 @@ export async function updateProfile(name, body) {
         ...authHeaders(),
         "Content-Type": "application/json"
       },
-      body: JSON.stringify(body)
+      body: JSON.stringify(profileData)
     }
   );
 
   if (!response.ok) {
-    throw new Error("Failed to update profile");
+    const error = await response.json();
+
+    throw new Error(
+      error.errors?.[0]?.message || "Failed to update profile"
+    );
   }
 
   return response.json();

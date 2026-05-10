@@ -20,6 +20,28 @@ export function renderProfile(profile) {
           <button id="edit-profile-btn" class="mt-2 w-full text-center text-sm primary-color">
             <i class="fa-solid fa-pen"></i>
           </button>
+          <!--Edit form -->
+          <div id="edit-profile-modal" class="hidden fixed inset-0 flex items-center justify-center z-50">
+            <form id="edit-profile-form" class="container w-full max-w-md">
+              <h2 class="font-syncopate uppercase text-xl font-bold mb-6">Edit Profile</h2>
+              <div class="mb-4">
+                <label for="edit-avatar" class="block font-bold mb-2">Avatar URL</label>
+                <input type="text" id="edit-avatar" class="w-full" placeholder="https://example.com/avatar.jpg" value="${avatar}">
+              </div>
+              <div class="mb-4">
+                <label for="edit-banner" class="block font-bold mb-2">Banner URL</label>
+                <input type="text" id="edit-banner" class="w-full" placeholder="https://example.com/banner.jpg" value="${banner}">
+              </div>
+              <div class="mb-6">
+                <label for="edit-bio" class="block font-bold mb-2">Bio</label>
+                <textarea id="edit-bio" class="w-full" rows="4" placeholder="Tell us about yourself...">${profile.bio || ""}</textarea>
+              </div>
+              <div class="flex justify-center gap-3">
+                <button type="button" id="close-profile-modal" class="login-button text-center">Cancel</button>
+                <button type="submit" class="cta-button">Save</button>
+              </div>
+            </form>
+          </div>
         </div>
       </div>
 

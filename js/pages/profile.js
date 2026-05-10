@@ -24,12 +24,15 @@ export async function profilePage() {
 
     const profile = result.data;
 
+    const renderAndUpdateProfile = (profileData) => {
+      app.innerHTML = renderProfile(profileData);
+      initProfileEvents(profileData, renderAndUpdateProfile);
+    };
+
     // Update stored user with latest profile data
     saveUser({ ...currentUser, ...profile });
 
-    app.innerHTML = renderProfile(profile);
-
-    initProfileEvents(profile);
+    renderAndUpdateProfile(profile);
 
   } catch (error) {
     console.error(error);

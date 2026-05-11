@@ -30,13 +30,18 @@ function setAvatar() {
 
 function setBidCredits() {
   const bidCreditsCount = document.getElementById("bid-credits-count");
+  const mobileBidCreditsCount = document.getElementById("mobile-bid-credits-count");
   const user = getUser();
 
-  if (!bidCreditsCount) {
-    return;
+  const credits = user?.credits || "0";
+
+  if (bidCreditsCount) {
+    bidCreditsCount.textContent = credits;
   }
 
-  bidCreditsCount.textContent = user?.credits || "0";
+  if (mobileBidCreditsCount) {
+    mobileBidCreditsCount.textContent = credits;
+  }
 }
 
 function setupProfileMenuHandlers() {
@@ -101,6 +106,8 @@ function updateNavbar() {
 		closeProfileMenu();
 	}
 }
+
+export { updateNavbar };
 
 window.addEventListener("load", async () => {
 	await router();

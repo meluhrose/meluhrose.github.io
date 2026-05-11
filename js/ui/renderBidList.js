@@ -1,3 +1,5 @@
+import { formatBidDate, getBidDateValue } from "../utils/bidHelpers.js";
+
 export function renderBidHistory(bids) {
   if (!Array.isArray(bids) || bids.length === 0) {
     return `<p class="font-primary-color">No bids placed yet.</p>`;
@@ -13,7 +15,7 @@ export function renderBidHistory(bids) {
               : `<div class="w-8 h-8 rounded-full bg-gray-300 flex-shrink-0"></div>`}
             <div class="min-w-0">
               <p class="font-semibold text-sm truncate">${bid.bidder?.name || "Unknown Bidder"}</p>
-              <p class="text-xs font-secondary-color">${new Date(bid.createdAt).toLocaleString()}</p>
+              <p class="text-xs font-secondary-color">${formatBidDate(getBidDateValue(bid))}</p>
             </div>
           </div>
           <p class="font-semibold text-sm whitespace-nowrap">${bid.amount} NOK</p>

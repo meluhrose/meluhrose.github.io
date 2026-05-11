@@ -2,6 +2,7 @@ import { fetchListingById, updateListing } from "../api/listings.js";
 import { renderListingDetail } from "../ui/renderListingDetail.js";
 import { startCountdown } from "../utils/formatDate.js";
 import { initDeleteButtons } from "../events/listingEvents.js";
+import { initBidEvents } from "../events/bidEvents.js";
 
 function initListingGallery() {
   const mainImage = document.getElementById("listing-main-image");
@@ -127,7 +128,10 @@ export async function listingDetailsPage(id) {
     editListing(listing);
     initDeleteButtons(listing.id);
     startCountdown(listing.endsAt, `countdown-${listing.id}`);
-
+    initBidEvents(listing.id, () => {
+      
+      listingDetailsPage(listing.id);
+    });
   } catch (error) {
     app.innerHTML = `<p class="text-red-500 font-bold text-center">Failed to load listing</p>`;
   }

@@ -11,9 +11,12 @@ export function renderListingDetail(listing) {
     const image = validMedia[0]?.url ?? "https://placehold.co/600x400";
     const imageAlt = validMedia[0]?.alt || listing.title;
     const currentBidLabel = `${currentBidValue}`;
+    const minBidAmount = Number.isFinite(Number(currentBidValue))
+      ? Number(currentBidValue) + 1 : 1;
     const bidHistoryMarkup = renderBidHistory(sortedBids);
     const currentUser = getUser();
     const isOwner = currentUser && listing.seller?.name === currentUser.name;
+    const canBid = Boolean(currentUser) && !isOwner;
 
   return `
     <div class="max-w-4xl m-6 mx-auto">
@@ -24,13 +27,7 @@ export function renderListingDetail(listing) {
           ${hasGallery ? `
             <div id="listing-gallery" class="grid grid-cols-4 sm:grid-cols-5 gap-2">
               ${validMedia.map((item, index) => `
-                <button
-                  type="button"
-                  class="listing-gallery-thumb overflow-hidden border rounded-3xl border-2 ${index === 0 ? "border-[#77C0D9]" : "border-gray-200"}"
-                  data-image-url="${item.url}"
-                  data-image-alt="${item.alt || listing.title}"
-                  aria-label="View image ${index + 1}"
-                >
+                <button type="button" class="listing-gallery-thumb overflow-hidden border rounded-3xl border-2 ${index === 0 ? "border-[#77C0D9]" : "border-gray-200"}" data-image-url="${item.url}" data-image-alt="${item.alt || listing.title}" aria-label="View image ${index + 1}">
                   <img src="${item.url}" alt="${item.alt || listing.title}" class="w-full h-20 object-cover rounded-3xl">
                 </button>
               `).join("")}
@@ -73,18 +70,26 @@ export function renderListingDetail(listing) {
               <p>Current Bid: <span class="primary-color text-lg">${currentBidLabel} NOK</span></p>
             </div>
 
-            <div class="mb-6 flex flex-col gap-4" id="bid-section">
-              <input type="number" id="bid-amount" disabled placeholder="Your bid in NOK" class="w-full p-2 border border-gray-300 rounded-xl mt-4 mb-2">
-              <button id="place-bid-btn" class="cta-button w-full" disabled>Bid</button>
-              <a href="#/login" id="login-to-bid-link" class="text-sm text-center font-secondary-color block mt-2">Login to place a bid</a>
-            </div>
+            <form id="bid-form" class="mb-6 flex flex-col gap-3" novalidate data-min-bid="${minBidAmount}">
+              <input type="number" id="bid-amount" min="${minBidAmount}" step="1" ${canBid ? "" : "disabled"} placeholder="Your bid in NOK" class="w-full p-2 border border-gray-300 rounded-xl mt-4 mb-1">
+              <button id="place-bid-btn" type="submit" class="cta-button w-full" ${canBid ? "" : "disabled"}>Bid</button>
+              <p id="bid-error" class="text-sm text-center text-red-500 min-h-5"></p>
+              ${!currentUser
+                ? `<a href="#/login" id="login-to-bid-link" class="text-sm text-center font-secondary-color block">Login to place a bid</a>`
+                : isOwner
+                  ? `<p class="text-sm text-center font-secondary-color">You cannot bid on your own listing.</p>`
+                  : ""
+              }
+            </form>
           </div>
         </div>
 
         <div class="container flex flex-col border border-2 border-gray-200 rounded-3xl p-6 order-3 lg:order-none">
           <h2 class="text-2xl font-syncopate mb-4">Bid History</h2>
           <div class="max-h-80 overflow-y-auto pr-1">
-            ${bidHistoryMarkup}
+            ${sortedBids.length === 0
+              ? `<p class="text-center text-gray-500">No bids yet. Be the first to bid!</p>`
+              : bidHistoryMarkup}
           </div>
         </div>
       </div>

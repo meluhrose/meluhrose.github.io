@@ -1,34 +1,23 @@
 import { API_BASE } from "../config.js";
-import { getToken, getApiKey } from "../utils/storage.js";
-
-function authHeaders() {
-  const headers = {
-    Authorization: `Bearer ${getToken()}`
-  };
-
-  const apiKey = getApiKey();
-
-  if (apiKey) {
-    headers["X-Noroff-API-Key"] = apiKey;
-  }
-
-  return headers;
-}
+import { createAuthHeaders, parseApiError } from "./httpClient.js";
 
 export async function fetchProfile(name) {
+  const params = new URLSearchParams({
+    _listings: "true",
+    _bids: "true",
+    _ts: String(Date.now())
+  });
+
   const response = await fetch(
-    `${API_BASE}/auction/profiles/${encodeURIComponent(name)}?_listings=true&_bids=true`,
+    `${API_BASE}/auction/profiles/${encodeURIComponent(name)}?${params.toString()}`,
     {
-      headers: authHeaders()
+      headers: createAuthHeaders(),
+      cache: "no-store"
     }
   );
 
   if (!response.ok) {
-    const error = await response.json();
-
-    throw new Error(
-      error.errors?.[0]?.message || "Failed to fetch profile"
-    );
+    await parseApiError(response, "Failed to fetch profile");
   }
 
   return response.json();
@@ -39,20 +28,36 @@ export async function updateProfile(name, profileData) {
     `${API_BASE}/auction/profiles/${encodeURIComponent(name)}`,
     {
       method: "PUT",
-      headers: {
-        ...authHeaders(),
-        "Content-Type": "application/json"
-      },
+      headers: createAuthHeaders({ json: true }),
       body: JSON.stringify(profileData)
     }
   );
 
   if (!response.ok) {
-    const error = await response.json();
+    await parseApiError(response, "Failed to update profile");
+  }
 
-    throw new Error(
-      error.errors?.[0]?.message || "Failed to update profile"
-    );
+  return response.json();
+}
+
+export async function fetchProfileBids(name) {
+  const params = new URLSearchParams({
+    _listing: "true",
+    _listings: "true",
+    _seller: "true",
+    _ts: String(Date.now())
+  });
+
+  const response = await fetch(
+    `${API_BASE}/auction/profiles/${encodeURIComponent(name)}/bids?${params.toString()}`,
+    {
+      headers: createAuthHeaders(),
+      cache: "no-store"
+    }
+  );
+
+  if (!response.ok) {
+    await parseApiError(response, "Failed to fetch profile bids");
   }
 
   return response.json();

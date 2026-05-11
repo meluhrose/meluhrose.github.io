@@ -1,18 +1,14 @@
 import { API_BASE } from "../config.js";
-import { getToken, getApiKey } from "../utils/storage.js";
+import { createAuthHeaders, parseApiError } from "./httpClient.js";
 
 export async function deleteListing(id) {
     const response = await fetch(`${API_BASE}/auction/listings/${id}`, {
         method: "DELETE",
-        headers: {
-      Authorization: `Bearer ${getToken()}`,
-      "X-Noroff-API-Key": getApiKey(),
-        },
+        headers: createAuthHeaders(),
     });
 
     if (!response.ok) {
-        const errorData = await response.json().catch(() => ({}));
-        throw new Error(errorData.errors?.[0]?.message || errorData.message || "Failed to delete listing");
+      await parseApiError(response, "Failed to delete listing");
     }
 
     if (response.status === 204) {
@@ -20,14 +16,6 @@ export async function deleteListing(id) {
     }
 
     return response.json().catch(() => null);
-}
-
-function authHeaders() {
-  return {
-    "Content-Type": "application/json",
-    Authorization: `Bearer ${getToken()}`,
-    "X-Noroff-API-Key": getApiKey()
-  };
 }
 
 const CATEGORIES = ["electronics", "collectibles", "antiques", "art", "toys", "books", "music", "clothing", "other"];
@@ -88,13 +76,12 @@ export async function fetchListingById(id) {
 export async function createListing(listingData) {
   const response = await fetch(`${API_BASE}/auction/listings`, {
     method: "POST",
-    headers: authHeaders(),
+    headers: createAuthHeaders({ json: true }),
     body: JSON.stringify(listingData)
   });
 
   if (!response.ok) {
-    const errorData = await response.json().catch(() => ({}));
-    throw new Error(errorData.errors?.[0]?.message || errorData.message || "Failed to create listing");
+    await parseApiError(response, "Failed to create listing");
   }
 
   return response.json();
@@ -103,13 +90,12 @@ export async function createListing(listingData) {
 export async function updateListing(id, listingData) {
     const response = await fetch(`${API_BASE}/auction/listings/${id}`, {
         method: "PUT",
-        headers: authHeaders(),
+    headers: createAuthHeaders({ json: true }),
         body: JSON.stringify(listingData)
     });
 
     if (!response.ok) {
-        const errorData = await response.json().catch(() => ({}));
-        throw new Error(errorData.errors?.[0]?.message || errorData.message || "Failed to update listing");
+      await parseApiError(response, "Failed to update listing");
     }
 
     return response.json();

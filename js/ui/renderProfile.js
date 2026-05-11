@@ -1,3 +1,6 @@
+import {
+  formatBidDate, getBidDateValue, getBidListingId, getBidListingTitle, sortBidsByDate } from "../utils/bidHelpers.js";
+
 export function renderProfile(profile) {
   const avatar =
     profile?.avatar?.url || "https://placehold.co/100";
@@ -7,6 +10,7 @@ export function renderProfile(profile) {
 
   const listings = profile?.listings || [];
   const bids = profile?.bids || [];
+  const bidHistory = sortBidsByDate(bids);
 
   return `
     <div class="max-w-6xl mx-auto p-6">
@@ -71,22 +75,35 @@ export function renderProfile(profile) {
         </div>
 
         <div class="container border border-gray-200 rounded-3xl p-6">
-          <h2 class="text-xl font-bold font-syncopate mb-4">BIDS</h2>
+          <h2 class="text-xl font-bold font-syncopate mb-1">BID HISTORY</h2>
 
           <div class="space-y-3">
-            ${bids.length === 0
+            ${bidHistory.length === 0
               ? `<p>No bids yet.</p>`
-              : bids.map((bid) => `
-                <div class="bg-white font-bold rounded-2xl p-4 flex justify-between">
-                  <span>
-                    ${bid.listing?.title || "Listing"}
-                  </span>
+              : bidHistory.map((bid) => {
+                const listingId = getBidListingId(bid);
+                const listingTitle = getBidListingTitle(bid) || (listingId ? `Listing ${listingId}` : "Listing");
+                const bidCardContent = `
+                  <div>
+                    <p class="font-bold">${listingTitle}</p>
+                    <p class="text-sm font-secondary-color mt-1">${formatBidDate(getBidDateValue(bid))}</p>
+                  </div>
 
-                  <span class="primary-color font-bold">
+                  <span class="primary-color font-bold whitespace-nowrap">
                     ${bid.amount} NOK
                   </span>
-                </div>
-              `).join("")
+                `;
+
+                return ` ${listingId? `
+                  <a href="#/listing/${listingId}" class="block bg-white rounded-2xl p-4 flex items-start justify-between gap-3 hover:shadow-md transition-shadow">${bidCardContent}</a>
+                  `
+                  : `
+      <div class="bg-white rounded-2xl p-4 flex items-start justify-between gap-3">
+        ${bidCardContent}
+      </div>
+    `}
+                `;
+              }).join("")
             }
           </div>
         </div>

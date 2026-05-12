@@ -10,6 +10,7 @@ const listingsPerPage = 20;
 
 export async function listingsPage() {
 	const app = document.getElementById("app");
+
 	app.innerHTML = `
 	<div class="py-20 flex flex-col items-center justify-center gap-5 text-center px-4">
 		<h1 class="text-2xl font-bold">UNLOCK HIDDEN <span class="primary-color">VALUES</span></h1>
@@ -100,6 +101,9 @@ async function loadListings() {
   const listingGrid = document.getElementById("listing-grid");
   const paginationControls = document.getElementById("pagination-controls");
 
+  const searchInput = document.getElementById("search-input");
+  const isSearching = searchInput && searchInput.value.trim() !== "";
+
   try {
     const data = await fetchListings();
 
@@ -134,9 +138,12 @@ async function loadListings() {
       startCountdown(listing.endsAt, `countdown-${listing.id}`);
     });
 
-    paginationControls.innerHTML = renderPaginationControls(listings.length);
-
-    setupPagination(listings.length);
+   if (isSearching) {
+  paginationControls.innerHTML = "";
+} else {
+  paginationControls.innerHTML = renderPaginationControls(listings.length);
+  setupPagination(listings.length);
+}
 
   } catch (error) {
     console.error("Error fetching listings:", error);

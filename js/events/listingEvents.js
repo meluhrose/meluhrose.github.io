@@ -120,14 +120,20 @@ export function editListing(id) {
 
 export function searchListings() {
     const searchInput = document.getElementById("search-input");
+    const paginationControls = document.getElementById("pagination-controls");
 
     if (!searchInput) {
         return;
     }
 
-    searchInput.addEventListener("input", () => {
+    function updateSearchAndPagination() {
         const query = searchInput.value.toLowerCase();
         const listingCards = document.querySelectorAll(".listing-item");
+        const searchValue = searchInput.value.trim();
+
+        if (paginationControls) {
+            paginationControls.classList.toggle("hidden", searchValue !== "");
+        }
 
         listingCards.forEach(card => {
             const title = card.querySelector("h2")?.textContent.toLowerCase() ?? "";
@@ -139,7 +145,10 @@ export function searchListings() {
                 card.style.display = "none";
             }
         });
-    });
+    }
+
+    searchInput.addEventListener("input", updateSearchAndPagination);
+    updateSearchAndPagination();
 }
 
 let selectedCategories = [];

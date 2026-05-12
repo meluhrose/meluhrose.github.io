@@ -30,7 +30,7 @@ export async function router() {
     } else if (hash === "#/login") {
         loginPage();
     } else if (hash === "#/listings") {
-        listingsPage();
+        await listingsPage();
     } else if (hash === "#/create") {
         await createPage();
     } else if (hash.startsWith("#/edit/")) {
@@ -42,6 +42,6 @@ export async function router() {
     } else if (hash === "#/profile") {
         await profilePage();
     } else {
-        listingsPage(); 
+        await listingsPage(); 
     }
 }

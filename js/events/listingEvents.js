@@ -208,12 +208,15 @@ function sortCards(sortValue) {
             return Number(b.dataset.bids || 0) - Number(a.dataset.bids || 0);
         }
 
-        if (sortValue === "title-az") {
-            return (a.dataset.title || "").localeCompare(b.dataset.title || "");
+        if (sortValue === "lowest-bids") {
+            return Number(a.dataset.bids || 0) - Number(b.dataset.bids || 0);
         }
 
-        if (sortValue === "title-za") {
-            return (b.dataset.title || "").localeCompare(a.dataset.title || "");
+        const aCreated = new Date(a.dataset.createdAt || 0).getTime();
+        const bCreated = new Date(b.dataset.createdAt || 0).getTime();
+
+        if (aCreated !== bCreated) {
+            return bCreated - aCreated;
         }
 
         return Number(a.dataset.index || 0) - Number(b.dataset.index || 0);

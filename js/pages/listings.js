@@ -4,7 +4,11 @@ import { startCountdown } from "../utils/formatDate.js";
 import { searchListings } from "../events/listingEvents.js";
 import { initFilterDropdown } from "../events/listingEvents.js";
 
-export function listingsPage() {
+let currentPage = 1;
+
+const listingsPerPage = 20;
+
+export async function listingsPage() {
 	const app = document.getElementById("app");
 	app.innerHTML = `
 	<div class="py-20 flex flex-col items-center justify-center gap-5 text-center px-4">
@@ -64,8 +68,7 @@ export function listingsPage() {
 							<option value="default">Default</option>
 							<option value="ending-soon">Ending Soon</option>
 							<option value="highest-bids">Highest Bids</option>
-							<option value="title-az">Title A-Z</option>
-							<option value="title-za">Title Z-A</option>
+							<option value="lowest-bids">Lowest Bids</option>
 						</select>
 					</div>
 				</div>
@@ -82,42 +85,117 @@ export function listingsPage() {
 		<div id="listing-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
 			<p class="text-gray-600">Loading listings...</p>
 		</div>
+		<div id="pagination-controls" class="mt-10"></div>
 	</div>
 	`;
 
-	loadListings();
+
+	await loadListings();
+
 	searchListings();
 	initFilterDropdown();
 }
 
-export async function loadListings() {
-	const listingGrid = document.getElementById("listing-grid");
+async function loadListings() {
+  const listingGrid = document.getElementById("listing-grid");
+  const paginationControls = document.getElementById("pagination-controls");
 
-	try {
-		const data = await fetchListings();
-		const listings = data.data ?? [];
+  try {
+    const data = await fetchListings();
 
-		if (!listingGrid) {
-			return;
-		}
+    const listings = (data.data || []).sort(
+      (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
+    );
 
-		if (listings.length === 0) {
-			listingGrid.innerHTML = `<p class="text-gray-600">No listings found.</p>`;
-			return;
-		}
+    if (listings.length === 0) {
+      listingGrid.innerHTML = `
+        <p class="text-gray-600">
+          No listings found.
+        </p>
+      `;
+      return;
+    }
 
-		listingGrid.innerHTML = listings
-			.map((listing, index) => renderListingCard({ ...listing, _renderIndex: index }))
-			.join("");
+    const start = (currentPage - 1) * listingsPerPage;
+    const end = start + listingsPerPage;
 
-		listings.forEach((listing) => {
-			startCountdown(listing.endsAt, `countdown-${listing.id}`);
-		});
-	} catch (error) {
-		console.error("Error fetching listings:", error);
+    const paginatedListings = listings.slice(start, end);
 
-		if (listingGrid) {
-			listingGrid.innerHTML = `<p class="text-red-500">Unable to load listings right now.</p>`;
-		}
-	}	
+    listingGrid.innerHTML = paginatedListings
+      .map((listing, index) =>
+        renderListingCard({
+          ...listing,
+          _renderIndex: index
+        })
+      )
+      .join("");
+
+    paginatedListings.forEach((listing) => {
+      startCountdown(listing.endsAt, `countdown-${listing.id}`);
+    });
+
+    paginationControls.innerHTML = renderPaginationControls(listings.length);
+
+    setupPagination(listings.length);
+
+  } catch (error) {
+    console.error("Error fetching listings:", error);
+
+    listingGrid.innerHTML = `
+      <p class="text-red-500">
+        Unable to load listings right now.
+      </p>
+    `;
+  }
+}
+
+function renderPaginationControls(totalListings) {
+  const totalPages = Math.ceil(totalListings / listingsPerPage);
+
+  return `
+    <div class="flex justify-center items-center gap-4 mt-10">
+
+      <button
+        id="prev-page"
+        class="cta-button font-size-sm"
+        ${currentPage === 1 ? "disabled" : ""}
+      >
+        Previous
+      </button>
+
+      <span class="font-bold">
+        Page ${currentPage} of ${totalPages}
+      </span>
+
+      <button
+        id="next-page"
+        class="cta-button font-size-sm"
+        ${currentPage === totalPages ? "disabled" : ""}
+      >
+        Next
+      </button>
+
+    </div>
+  `;
+}
+
+function setupPagination(totalListings) {
+  const totalPages = Math.ceil(totalListings / listingsPerPage);
+
+  const prevBtn = document.getElementById("prev-page");
+  const nextBtn = document.getElementById("next-page");
+
+  prevBtn?.addEventListener("click", async () => {
+    if (currentPage > 1) {
+      currentPage--;
+      await loadListings();
+    }
+  });
+
+  nextBtn?.addEventListener("click", async () => {
+    if (currentPage < totalPages) {
+      currentPage++;
+      await loadListings();
+    }
+  });
 }

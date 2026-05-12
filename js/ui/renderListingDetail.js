@@ -13,15 +13,14 @@ export function renderListingDetail(listing) {
     const currentBidLabel = `${currentBidValue}`;
     const minBidAmount = Number.isFinite(Number(currentBidValue))
       ? Number(currentBidValue) + 1 : 1;
-    const bidHistoryMarkup = renderBidHistory(sortedBids);
     const currentUser = getUser();
     const isOwner = currentUser && listing.seller?.name === currentUser.name;
     const canBid = Boolean(currentUser) && !isOwner;
 
   return `
-    <div class="max-w-4xl m-6 mx-auto">
-      <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <div class="w-full order-1 lg:order-none">
+    <div class="max-w-6xl px-4 py-6 mx-auto">
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 justify-items-center">
+        <div class="w-full max-w-xl order-1 lg:order-none">
           <img id="listing-main-image" src="${image}" alt="${imageAlt}" class="w-full h-96 object-cover rounded-3xl mb-3 border border-2 border-gray-200">
 
           ${hasGallery ? `
@@ -36,10 +35,10 @@ export function renderListingDetail(listing) {
 
         </div>
 
-        <div class="container border border-2 rounded-3xl border-gray-200 w-full p-6 flex flex-col order-2 lg:order-none lg:row-span-2">
+        <div class="container border border-2 rounded-3xl border-gray-200 w-full max-w-xl p-6 flex flex-col order-2 lg:order-none lg:row-span-2">
           <h1 class="text-3xl font-bold font-primary mb-2">${listing.title}</h1>
 
-          ${isOwner ? `<button id="edit-listing-btn" type="button" class="login-button font-syncopate mb-4" style="width:auto;min-width:auto;height:auto;padding:8px 16px;font-size:14px;"><i class="fa-solid fa-pen-to-square mr-1"></i> Edit Listing</button><button id="delete-listing-btn" type="button" class="login-button font-syncopate mb-4" style="width:auto;min-width:auto;height:auto;padding:8px 16px;font-size:14px;"><i class="fa-solid fa-trash mr-1"></i> Delete Listing</button>` : ""}
+          ${isOwner ? `<button id="edit-listing-btn" type="button" class="login-button font-syncopate mb-4 uppercase" style="width:auto;min-width:auto;height:auto;padding:8px 16px;font-size:14px;"><i class="fa-solid fa-pen-to-square mr-1"></i>Edit Listing</button><button id="delete-listing-btn" type="button" class="login-button font-syncopate mb-4 uppercase" style="width:auto;min-width:auto;height:auto;padding:8px 16px;font-size:14px;"><i class="fa-solid fa-trash mr-1"></i> Delete Listing</button>` : ""}
 
           <p class="font-secondary-color mb-4">${listing.description}</p>
 
@@ -77,19 +76,19 @@ export function renderListingDetail(listing) {
               ${!currentUser
                 ? `<a href="#/login" id="login-to-bid-link" class="text-sm text-center font-secondary-color block">Login to place a bid</a>`
                 : isOwner
-                  ? `<p class="text-sm text-center font-secondary-color">You cannot bid on your own listing.</p>`
+                  ? `<p class="text-sm text-center font-bold font-secondary-color ">You cannot bid on your own listing.</p>`
                   : ""
               }
             </form>
           </div>
         </div>
 
-        <div class="container flex flex-col border border-2 border-gray-200 rounded-3xl p-6 order-3 lg:order-none">
-          <h2 class="text-2xl font-syncopate mb-4">Bid History</h2>
+        <div class="container flex flex-col border border-2 border-gray-200 rounded-3xl p-6 w-full max-w-xl order-3 lg:order-none">
+          <h2 class="text-2xl font-syncopate uppercase mb-4">Bid History</h2>
           <div class="max-h-80 overflow-y-auto pr-1">
             ${sortedBids.length === 0
               ? `<p class="text-center text-gray-500">No bids yet. Be the first to bid!</p>`
-              : bidHistoryMarkup}
+              : renderBidHistory(sortedBids)}
           </div>
         </div>
       </div>
@@ -97,10 +96,10 @@ export function renderListingDetail(listing) {
     </div>
 
   ${isOwner ? `
-  <div id="edit-listing-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50">
+  <div id="edit-listing-modal" class="fixed inset-0 z-50 hidden items-center justify-center">
     <div class="bg-white rounded-2xl shadow-xl p-6 w-full max-w-md mx-4 relative">
       <button id="close-edit-modal" type="button" class="absolute top-4 right-4 text-gray-400 hover:text-gray-700 text-xl">&times;</button>
-      <h2 class="text-xl font-syncopate font-bold mb-4">Edit Listing</h2>
+      <h2 class="text-xl font-syncopate uppercase font-bold mb-4">Edit Listing</h2>
       <form id="edit-listing-form" class="space-y-4">
         <label class="block font-bold">Title:</label>
         <input type="text" id="edit-title" value="${listing.title.replace(/"/g, '&quot;')}" required class="w-full p-2 border border-gray-300 rounded-xl">
@@ -120,7 +119,7 @@ export function renderListingDetail(listing) {
             </div>
           `}
         </div>
-        <button type="button" id="add-edit-image-btn" class="login-button font-syncopate" style="width:auto;min-width:auto;height:auto;padding:8px 16px;">+ Add Image</button>
+        <button type="button" id="add-edit-image-btn" class="login-button uppercase font-syncopate" style="width:auto;min-width:auto;height:auto;padding:8px 16px;">+ Add Image</button>
         <p id="edit-error-message" class="text-sm text-center text-red-500"></p>
         <button type="submit" class="cta-button w-full">Save Changes</button>
       </form>

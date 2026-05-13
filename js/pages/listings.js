@@ -5,8 +5,67 @@ import { searchListings } from "../events/listingEvents.js";
 import { initFilterDropdown } from "../events/listingEvents.js";
 
 let currentPage = 1;
-
 const listingsPerPage = 20;
+
+export let allListings = [];
+let searchQuery = "";
+let searchListenerBound = false;
+
+function getFilteredListings() {
+	if (!searchQuery) {
+		return allListings;
+	}
+
+	return allListings.filter((listing) => {
+		const query = searchQuery.toLowerCase();
+		const title = listing.title?.toLowerCase() || "";
+		const description = listing.description?.toLowerCase() || "";
+
+		return title.includes(query) || description.includes(query);
+	});
+}
+
+function renderListings() {
+	const listingGrid = document.getElementById("listing-grid");
+	const paginationControls = document.getElementById("pagination-controls");
+
+	if (!listingGrid || !paginationControls) {
+		return;
+	}
+
+	const filteredListings = getFilteredListings();
+
+	if (filteredListings.length === 0) {
+		listingGrid.innerHTML = searchQuery
+			? `<p class="text-gray-600">No listings match your search.</p>`
+			: `<p class="text-gray-600">No listings found.</p>`;
+		paginationControls.innerHTML = "";
+		paginationControls.classList.add("hidden");
+		return;
+	}
+
+	if (searchQuery) {
+		renderListingGrid(filteredListings);
+		paginationControls.innerHTML = "";
+		paginationControls.classList.add("hidden");
+		return;
+	}
+
+	const start = (currentPage - 1) * listingsPerPage;
+	const end = start + listingsPerPage;
+	const paginatedListings = filteredListings.slice(start, end);
+
+	renderListingGrid(paginatedListings);
+	paginationControls.classList.remove("hidden");
+	paginationControls.innerHTML = renderPaginationControls(filteredListings.length);
+	setupPagination(filteredListings.length);
+}
+
+function handleListingsSearch(event) {
+	searchQuery = event?.detail?.query || "";
+	currentPage = 1;
+	renderListings();
+}
 
 export async function listingsPage() {
 	const app = document.getElementById("app");
@@ -90,6 +149,13 @@ export async function listingsPage() {
 	</div>
 	`;
 
+	searchQuery = "";
+	currentPage = 1;
+
+	if (!searchListenerBound) {
+		window.addEventListener("listings-search", handleListingsSearch);
+		searchListenerBound = true;
+	}
 
 	await loadListings();
 
@@ -98,111 +164,94 @@ export async function listingsPage() {
 }
 
 async function loadListings() {
-  const listingGrid = document.getElementById("listing-grid");
-  const paginationControls = document.getElementById("pagination-controls");
+	const listingGrid = document.getElementById("listing-grid");
 
-  const searchInput = document.getElementById("search-input");
-  const isSearching = searchInput && searchInput.value.trim() !== "";
+	try {
+		const data = await fetchListings();
 
-  try {
-    const data = await fetchListings();
+		allListings = (data.data || []).sort(
+			(a, b) => new Date(b.createdAt) - new Date(a.createdAt)
+		);
 
-    const listings = (data.data || []).sort(
-      (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
-    );
+		renderListings();
+	} catch (error) {
+		console.error("Error fetching listings:", error);
 
-    if (listings.length === 0) {
-      listingGrid.innerHTML = `
-        <p class="text-gray-600">
-          No listings found.
-        </p>
-      `;
-      return;
-    }
-
-    const start = (currentPage - 1) * listingsPerPage;
-    const end = start + listingsPerPage;
-
-    const paginatedListings = listings.slice(start, end);
-
-    listingGrid.innerHTML = paginatedListings
-      .map((listing, index) =>
-        renderListingCard({
-          ...listing,
-          _renderIndex: index
-        })
-      )
-      .join("");
-
-    paginatedListings.forEach((listing) => {
-      startCountdown(listing.endsAt, `countdown-${listing.id}`);
-    });
-
-   if (isSearching) {
-  paginationControls.innerHTML = "";
-} else {
-  paginationControls.innerHTML = renderPaginationControls(listings.length);
-  setupPagination(listings.length);
+		if (listingGrid) {
+			listingGrid.innerHTML = `
+				<p class="text-red-500">
+					Unable to load listings right now.
+				</p>
+			`;
+		}
+	}
 }
 
-  } catch (error) {
-    console.error("Error fetching listings:", error);
+export function renderListingGrid(listingsToRender) {
+	const listingGrid = document.getElementById("listing-grid");
 
-    listingGrid.innerHTML = `
-      <p class="text-red-500">
-        Unable to load listings right now.
-      </p>
-    `;
-  }
+	if (!listingGrid) {
+		return;
+	}
+
+	listingGrid.innerHTML = listingsToRender
+		.map((listing, index) =>
+			renderListingCard({
+				...listing,
+				_renderIndex: index
+			})
+		)
+		.join("");
+
+	listingsToRender.forEach((listing) => {
+		startCountdown(listing.endsAt, `countdown-${listing.id}`);
+	});
 }
 
 function renderPaginationControls(totalListings) {
-  const totalPages = Math.ceil(totalListings / listingsPerPage);
+	const totalPages = Math.ceil(totalListings / listingsPerPage);
 
-  return `
-    <div class="flex justify-center items-center gap-4 mt-10">
+	return `
+		<div class="flex justify-center items-center gap-4 mt-10">
+			<button
+				id="prev-page"
+				class="cta-button font-size-sm"
+				${currentPage === 1 ? "disabled" : ""}
+			>
+				Previous
+			</button>
 
-      <button
-        id="prev-page"
-        class="cta-button font-size-sm"
-        ${currentPage === 1 ? "disabled" : ""}
-      >
-        Previous
-      </button>
+			<span class="font-bold">
+				Page ${currentPage} of ${totalPages}
+			</span>
 
-      <span class="font-bold">
-        Page ${currentPage} of ${totalPages}
-      </span>
-
-      <button
-        id="next-page"
-        class="cta-button font-size-sm"
-        ${currentPage === totalPages ? "disabled" : ""}
-      >
-        Next
-      </button>
-
-    </div>
-  `;
+			<button
+				id="next-page"
+				class="cta-button font-size-sm"
+				${currentPage === totalPages ? "disabled" : ""}
+			>
+				Next
+			</button>
+		</div>
+	`;
 }
 
 function setupPagination(totalListings) {
-  const totalPages = Math.ceil(totalListings / listingsPerPage);
+	const totalPages = Math.ceil(totalListings / listingsPerPage);
+	const prevBtn = document.getElementById("prev-page");
+	const nextBtn = document.getElementById("next-page");
 
-  const prevBtn = document.getElementById("prev-page");
-  const nextBtn = document.getElementById("next-page");
+	prevBtn?.addEventListener("click", async () => {
+		if (currentPage > 1) {
+			currentPage--;
+			await loadListings();
+		}
+	});
 
-  prevBtn?.addEventListener("click", async () => {
-    if (currentPage > 1) {
-      currentPage--;
-      await loadListings();
-    }
-  });
-
-  nextBtn?.addEventListener("click", async () => {
-    if (currentPage < totalPages) {
-      currentPage++;
-      await loadListings();
-    }
-  });
+	nextBtn?.addEventListener("click", async () => {
+		if (currentPage < totalPages) {
+			currentPage++;
+			await loadListings();
+		}
+	});
 }

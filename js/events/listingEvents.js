@@ -1,4 +1,5 @@
 import { createListing, updateListing, deleteListing } from "../api/listings.js";
+import { showMessage } from "../ui/showMessage.js";
 
 export function handleCreateListing() {
 	const form = document.getElementById("create-listing-form");
@@ -280,28 +281,70 @@ export function initDeleteButtons(id) {
 		return;
 	}
 
-	deleteBtn.addEventListener("click", async () => {
-		const confirmDelete = confirm("Are you sure you want to delete this listing?");
+	deleteBtn.addEventListener("click", () => {
+		const existingModal = document.getElementById("delete-modal");
 
-		if (!confirmDelete) {
-			return;
+		if (existingModal) {
+			existingModal.remove();
 		}
 
-		deleteBtn.disabled = true;
-		deleteBtn.textContent = "Deleting...";
+		const modal = document.createElement("div");
 
-		try {
-			await deleteListing(id);
-			window.location.hash = "#/listings";
-		} catch (error) {
-			console.error("Failed to delete listing:", error);
-			deleteBtn.disabled = false;
-			deleteBtn.innerHTML = '<i class="fa-solid fa-trash mr-1"></i> Delete Listing';
-			const app = document.getElementById("app");
-			const errEl = document.createElement("p");
-			errEl.className = "text-red-500 text-sm text-center mt-2";
-			errEl.textContent = error.message || "Failed to delete listing. Please try again.";
-			deleteBtn.insertAdjacentElement("afterend", errEl);
-		}
+		modal.id = "delete-modal";
+
+		modal.innerHTML = `
+			<div class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 px-4">
+				<div class="bg-white rounded-3xl p-6 max-w-sm w-full border-2 border-gray-200 shadow-lg">
+
+					<h2 class="text-xl font-syncopate uppercase mb-3 text-center">
+						Delete Listing
+					</h2>
+
+					<p class="text-center font-secondary-color mb-6">
+						Are you sure you want to delete this listing?
+					</p>
+
+					<div class="flex gap-3 justify-center">
+						<button id="cancel-delete" class="px-4 py-2 cta-primary-button uppercase"">
+						Cancel
+						</button>
+
+						<button id="confirm-delete" class="cta-button uppercase">
+							Delete
+						</button>
+					</div>
+
+				</div>
+			</div>
+		`;
+
+		document.body.appendChild(modal);
+
+		const cancelBtn = modal.querySelector("#cancel-delete");
+		const confirmBtn = modal.querySelector("#confirm-delete");
+
+		cancelBtn.addEventListener("click", () => {
+			modal.remove();
+		});
+
+		confirmBtn.addEventListener("click", async () => {
+			modal.remove();
+
+			deleteBtn.disabled = true;
+			deleteBtn.textContent = "Deleting...";
+
+			try {
+				await deleteListing(id);
+				window.location.hash = "#/listings";
+			} catch (error) {
+				console.error("Failed to delete listing:", error);
+
+				deleteBtn.disabled = false;
+				deleteBtn.innerHTML =
+					'<i class="fa-solid fa-trash mr-1"></i> Delete Listing';
+
+				showMessage(error.message || "Failed to delete listing. Please try again.", "error");
+			}
+		});
 	});
 }

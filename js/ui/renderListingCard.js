@@ -15,8 +15,7 @@ export function renderListingCard(listing) {
     <a href="#/listing/${listing.id}" class="listing-item block cursor-pointer rounded-xl shadow overflow-hidden bg-white" data-title="${listing.title}" data-bids="${bids}" data-ends-at="${listing.endsAt}" data-created-at="${listing.createdAt || ""}" data-index="${renderIndex}" data-category="${category}">
 
       <img src="${image}" alt="${alt}" 
-        class="block w-full h-56 object-cover"
-        style="border-top-left-radius: 0.75rem; border-top-right-radius: 0.75rem;">
+        class="block w-full h-56 object-cover">
 
       <div class="p-4 flex flex-col">
       <h2 class="font-bold text-lg text-left mb-2">${listing.title}</h2>

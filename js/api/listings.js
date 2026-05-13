@@ -29,7 +29,7 @@ function assignCategory(listing) {
 }
 
 export async function fetchListings() {
-  const response = await fetch(`${API_BASE}/auction/listings?_bids=true&_active=true`);
+  const response = await fetch(`${API_BASE}/auction/listings?_bids=true&_active=true&sort=created&sortOrder=desc`);
 
     if (!response.ok) {
         throw new Error(`Failed to fetch listings: ${response.status}`);
@@ -37,7 +37,7 @@ export async function fetchListings() {
 
     const data = await response.json();
 
-    const activeListings = data.data
+    const activeListings = (data.data || [])
       .map((listing) => {
         const bids = Array.isArray(listing.bids) ? listing.bids : [];
         const highestBid = bids.reduce((max, bid) => {

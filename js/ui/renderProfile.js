@@ -41,7 +41,7 @@ export function renderProfile(profile) {
                 <textarea id="edit-bio" class="w-full" rows="4" placeholder="Tell us about yourself...">${profile.bio || ""}</textarea>
               </div>
               <div class="flex justify-center gap-3">
-                <button type="button" id="close-profile-modal" class="login-button text-center">Cancel</button>
+                <button type="button" id="close-profile-modal" class="cta-primary-button text-center">Cancel</button>
                 <button type="submit" class="cta-button">Save</button>
               </div>
             </form>

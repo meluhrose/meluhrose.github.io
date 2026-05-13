@@ -96,7 +96,7 @@ input:focus, select:focus, textarea:focus {
     background-color: #CCC534;
 }
 
-.login-button {
+.cta-primary-button {
     font-family: "Syncopate", sans-serif;
     background-color: #fff;
     color: #051F26;
@@ -111,7 +111,7 @@ input:focus, select:focus, textarea:focus {
     height: 50px;
 }
 
-.login-button:hover {
+.cta-primary-button:hover {
     background-color: #77C0D9;
 }
 

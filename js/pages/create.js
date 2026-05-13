@@ -26,7 +26,7 @@ export function createPage() {
 				<button type="button" class="remove-image-btn" style="width: auto; min-width: auto; height: auto; padding: 8px 16px; display: none;"></button>
 			</div>
 		</div>
-		<button type="button" id="add-image-btn" class="login-button font-syncopate">+ ADD IMAGE</button>
+		<button type="button" id="add-image-btn" class="cta-primary-button font-syncopate">+ ADD IMAGE</button>
 		<button type="submit" class="cta-button w-full">CREATE</button>
 		<p id="error-message" class="text-sm text-center text-red-500"></p>
 	</form>

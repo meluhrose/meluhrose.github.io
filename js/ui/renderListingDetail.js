@@ -38,7 +38,7 @@ export function renderListingDetail(listing) {
         <div class="container border border-2 rounded-3xl border-gray-200 w-full max-w-xl p-6 flex flex-col order-2 lg:order-none lg:row-span-2">
           <h1 class="text-3xl font-bold font-primary mb-2">${listing.title}</h1>
 
-          ${isOwner ? `<button id="edit-listing-btn" type="button" class="login-button font-syncopate mb-4 uppercase" style="width:auto;min-width:auto;height:auto;padding:8px 16px;font-size:14px;"><i class="fa-solid fa-pen-to-square mr-1"></i>Edit Listing</button><button id="delete-listing-btn" type="button" class="login-button font-syncopate mb-4 uppercase" style="width:auto;min-width:auto;height:auto;padding:8px 16px;font-size:14px;"><i class="fa-solid fa-trash mr-1"></i> Delete Listing</button>` : ""}
+          ${isOwner ? `<button id="edit-listing-btn" type="button" class="cta-primary-button mb-4 uppercase"><i class="fa-solid fa-pen-to-square mr-1"></i>Edit Listing</button><button id="delete-listing-btn" type="button" class="cta-primary-button mb-4 uppercase"><i class="fa-solid fa-trash mr-1"></i> Delete Listing</button>` : ""}
 
           <p class="font-secondary-color mb-4">${listing.description}</p>
 
@@ -110,16 +110,16 @@ export function renderListingDetail(listing) {
           ${validMedia.length > 0 ? validMedia.map((item) => `
             <div class="flex gap-2 edit-image-url-group">
               <input type="url" value="${item.url}" class="edit-image-url flex-1 p-2 border border-gray-300 rounded-xl">
-              <button type="button" class="remove-edit-image-btn font-muted-color font-syncopate " style="width:auto;min-width:auto;height:auto;padding:8px 12px;">X</button>
+              <button type="button" class="remove-edit-image-btn font-muted-color font-syncopate">X</button>
             </div>
           `).join("") : `
             <div class="flex gap-2 edit-image-url-group">
               <input type="url" placeholder="https://example.com/image.jpg" class="edit-image-url flex-1 p-2 border border-gray-300 rounded-xl">
-              <button type="button" class="remove-edit-image-btn font-muted-color font-syncopate" style="width:auto;min-width:auto;height:auto;padding:8px 12px;display:none;">X</button>
+              <button type="button" class="remove-edit-image-btn font-muted-color font-syncopate" style="display:none;">X</button>
             </div>
           `}
         </div>
-        <button type="button" id="add-edit-image-btn" class="login-button uppercase font-syncopate" style="width:auto;min-width:auto;height:auto;padding:8px 16px;">+ Add Image</button>
+        <button type="button" id="add-edit-image-btn" class="cta-primary-button uppercase">+ Add Image</button>
         <p id="edit-error-message" class="text-sm text-center text-red-500"></p>
         <button type="submit" class="cta-button w-full">Save Changes</button>
       </form>

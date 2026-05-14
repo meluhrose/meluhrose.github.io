@@ -99,13 +99,26 @@ function editListing(listing) {
 
     const title = form.querySelector("#edit-title").value.trim();
     const description = form.querySelector("#edit-description").value.trim();
+    const category = form.querySelector("#edit-category")?.value.trim().toLowerCase() || "";
     const media = Array.from(imagesContainer.querySelectorAll(".edit-image-url"))
       .map((i) => i.value.trim())
       .filter((url) => url)
       .map((url) => ({ url, alt: title }));
 
+    if (!category) {
+      if (errorMessage) {
+        errorMessage.textContent = "Please select a category.";
+      }
+      return;
+    }
+
     try {
-      await updateListing(listing.id, { title, description, media });
+      await updateListing(listing.id, {
+        title,
+        description,
+        tags: [category],
+        media
+      });
       closeModal();
       window.location.reload();
     } catch (error) {

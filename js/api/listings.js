@@ -20,12 +20,39 @@ export async function deleteListing(id) {
 
 const CATEGORIES = ["electronics", "collectibles", "antiques", "art", "toys", "books", "music", "clothing", "other"];
 
+const CATEGORY_KEYWORDS = {
+  electronics: ["camera", "phone", "iphone", "android", "laptop", "keyboard", "tablet", "headphone", "earbuds", "tv", "monitor", "console", "playstation", "xbox", "nintendo", "gopro", "drone", "smartwatch"],
+  collectibles: ["collectible", "rare", "limited edition", "trading card", "pokemon", "comic", "memorabilia", "vintage card"],
+  antiques: ["antique", "victorian", "retro", "heirloom", "old clock", "vintage furniture", "bronze", "ceramic"],
+  art: ["art", "painting", "print", "canvas", "illustration", "drawing", "sculpture", "watercolor", "acrylic"],
+  toys: ["toy", "lego", "doll", "action figure", "puzzle", "board game", "plush", "rc car"],
+  books: ["book", "novel", "paperback", "hardcover", "comic", "manga", "textbook", "author", "first edition"],
+  music: ["music", "guitar", "piano", "violin", "drum", "record", "vinyl", "cd", "cassette", "album"],
+  clothing: ["shirt", "hoodie", "jacket", "dress", "jeans", "sneakers", "shoes", "coat", "hat", "bag", "jewelry", "necklace", "earring", "fashion"]
+};
+
 function assignCategory(listing) {
-    // Use listing ID to deterministically assign a category
-    const id = listing.id;
-    const hash = id.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
-    const categoryIndex = hash % CATEGORIES.length;
-    return CATEGORIES[categoryIndex];
+  const tags = Array.isArray(listing.tags)
+    ? listing.tags.map((tag) => String(tag).toLowerCase())
+    : [];
+
+  const directTagCategory = tags.find((tag) => CATEGORIES.includes(tag));
+  if (directTagCategory) {
+    return directTagCategory;
+  }
+
+  const searchableText = [listing.title, listing.description, ...tags]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
+
+  for (const [category, keywords] of Object.entries(CATEGORY_KEYWORDS)) {
+    if (keywords.some((keyword) => searchableText.includes(keyword))) {
+      return category;
+    }
+  }
+
+  return "other";
 }
 
 export async function fetchListings() {

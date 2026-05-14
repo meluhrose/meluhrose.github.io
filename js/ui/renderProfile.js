@@ -15,10 +15,10 @@ export function renderProfile(profile) {
   return `
     <div class="max-w-6xl mx-auto p-6">
 
-      <div class="relative mb-20">
+      <div class="relative mb-8">
         <img src="${banner}" alt="Banner" class="w-full h-56 object-cover rounded-3xl border border-gray-200">
 
-        <div class="absolute -bottom-14 left-6">
+        <div class="sm:block absolute -bottom-14 left-6">
           <img src="${avatar}" alt="${profile.name}" class="w-28 h-28 rounded-full border-4 primary-color object-cover">
 
           <button id="edit-profile-btn" class="mt-2 w-full text-center text-sm primary-color">
@@ -49,7 +49,7 @@ export function renderProfile(profile) {
         </div>
       </div>
 
-      <div class="ml-0 md:ml-36 mb-10">
+      <div class="ml-36 mb-10">
         <h1 class="text-2xl font-bold">${profile.name}</h1>
 
         <p class="text-gray-600 mt-2">

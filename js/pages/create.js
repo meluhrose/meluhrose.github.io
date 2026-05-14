@@ -9,26 +9,41 @@ export function createPage() {
 		<input type="text" id="title" name="title" placeholder="Enter listing title" required class="w-full p-2 border border-gray-300 border-radius rounded-3xl">
 		<label for="description" class="block font-bold">Description:</label>
 		<textarea id="description" name="description" placeholder="Enter listing description" required class="w-full p-2 border border-gray-300 border-radius rounded-3xl"></textarea>
-		<div class="flex justify-row items-center gap-5">
-		<div class="flex-1">
+		
+		<label for="category" class="block font-bold">Category:</label>
+		<select id="category" name="category" required class="w-full p-2 border border-gray-300 border-radius rounded-3xl bg-white font-secondary-color font-family-familjen">
+			<option value="">Select category</option>
+			<option value="electronics">Electronics</option>
+			<option value="collectibles">Collectibles</option>
+			<option value="antiques">Antiques</option>
+			<option value="art">Art</option>
+			<option value="toys">Toys</option>
+			<option value="books">Books</option>
+			<option value="music">Music</option>
+			<option value="clothing">Clothing</option>
+			<option value="other">Other</option>
+			</select>
+			
+			<div class="flex justify-row items-center gap-5">
+			<div class="flex-1 space-y-4">
 			<label for="startingBid" class="block font-bold">Starting Bid (NOK):</label>
 			<input type="number" id="startingBid" name="startingBid" placeholder="Enter starting bid value" required class="w-full p-2 border border-gray-300 border-radius rounded-3xl">
 			</div>
-			<div class="flex-1 ml-4">
+			<div class="flex-1 ml-4 space-y-4">
 			<label for="date" class="block font-bold">End Date:</label>
 			<input type="datetime-local" id="date" name="date" required class="w-full p-2 border border-gray-300 border-radius rounded-3xl font-muted-color">
 			</div>
 			</div>
-		<label class="block font-bold">Images:</label>
-		<div id="images-container" class="space-y-2">
+			
+			<label class="block font-bold">Images:</label>
+			<div id="images-container" class="space-y-2">
 			<div class="flex gap-2 image-url-group">
-				<input type="url" placeholder="https://example.com/image.jpg" class="image-url flex-1 p-2 border border-gray-300 border-radius rounded-3xl">
-				<button type="button" class="remove-image-btn" style="width: auto; min-width: auto; height: auto; padding: 8px 16px; display: none;"></button>
+			<input type="url" placeholder="https://example.com/image.jpg" class="image-url flex-1 p-2 border border-gray-300 border-radius rounded-3xl">
 			</div>
-		</div>
-		<button type="button" id="add-image-btn" class="cta-primary-button font-syncopate">+ ADD IMAGE</button>
-		<button type="submit" class="cta-button w-full">CREATE</button>
-		<p id="error-message" class="text-sm text-center text-red-500"></p>
+			</div>
+			<button type="button" id="add-image-btn" class="cta-primary-button font-syncopate">+ ADD IMAGE</button>
+			<button type="submit" class="cta-button w-full">CREATE</button>
+			<p id="error-message" class="text-sm text-center"></p>
 	</form>
 </div>`;
 

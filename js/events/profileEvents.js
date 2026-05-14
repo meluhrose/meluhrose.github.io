@@ -1,3 +1,5 @@
+//Events related to profile editiing and updating.
+
 import { updateProfile } from "../api/profiles.js";
 import { getUser, saveUser } from "../utils/storage.js";
 

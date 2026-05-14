@@ -16,6 +16,15 @@ export function renderListingDetail(listing) {
     const currentUser = getUser();
     const isOwner = currentUser && listing.seller?.name === currentUser.name;
     const canBid = Boolean(currentUser) && !isOwner;
+    const categories = ["electronics", "collectibles", "antiques", "art", "toys", "books", "music", "clothing", "other"];
+    const selectedCategory = Array.isArray(listing.tags)
+      ? listing.tags
+        .map((tag) => String(tag).toLowerCase())
+        .find((tag) => categories.includes(tag)) || ""
+      : "";
+    const editEndsAt = listing.endsAt
+      ? new Date(listing.endsAt).toISOString().slice(0, 16)
+      : "";
 
   return `
     <div class="max-w-6xl px-4 py-6 mx-auto">
@@ -35,7 +44,7 @@ export function renderListingDetail(listing) {
 
         </div>
 
-        <div class="container border border-2 rounded-3xl border-gray-200 w-full max-w-xl p-6 flex flex-col order-2 lg:order-none lg:row-span-2">
+        <div class="container border border-2 rounded-3xl border-gray-200 w-full max-w-xl p-4 flex flex-col order-2 lg:order-none lg:row-span-2">
           <h1 class="text-3xl font-bold font-primary mb-2">${listing.title}</h1>
 
           ${isOwner ? `<button id="edit-listing-btn" type="button" class="cta-primary-button mb-4 uppercase"><i class="fa-solid fa-pen-to-square mr-1"></i>Edit Listing</button><button id="delete-listing-btn" type="button" class="cta-primary-button mb-4 uppercase"><i class="fa-solid fa-trash mr-1"></i> Delete Listing</button>` : ""}
@@ -64,7 +73,7 @@ export function renderListingDetail(listing) {
             <span id="countdown-${listing.id}"></span>
           </div>
 
-          <div class="mb-6 p-6">
+          <div class="mb-6 p-4">
             <div class="mb-4 font-bold text-center">
               <p>Current Bid: <span class="primary-color text-lg">${currentBidLabel} NOK</span></p>
             </div>
@@ -74,7 +83,7 @@ export function renderListingDetail(listing) {
               <button id="place-bid-btn" type="submit" class="cta-button w-full" ${canBid ? "" : "disabled"}>Bid</button>
               <p id="bid-error" class="text-sm text-center text-red-500 min-h-5"></p>
               ${!currentUser
-                ? `<a href="#/login" id="login-to-bid-link" class="text-sm text-center font-secondary-color block">Login to place a bid</a>`
+                ? `<a href="#/login" id="login-to-bid-link" class="text-md font-bold underline text-center font-secondary-color block">Login to place a bid</a>`
                 : isOwner
                   ? `<p class="text-sm text-center font-bold font-secondary-color ">You cannot bid on your own listing.</p>`
                   : ""
@@ -105,6 +114,22 @@ export function renderListingDetail(listing) {
         <input type="text" id="edit-title" value="${listing.title.replace(/"/g, '&quot;')}" required class="w-full p-2 border border-gray-300 rounded-xl">
         <label class="block font-bold">Description:</label>
         <textarea id="edit-description" class="w-full h-24 p-2 border border-gray-300 rounded-xl">${listing.description || ""}</textarea>
+        <label class="block font-bold" for="edit-category">Category:</label>
+        <select id="edit-category" required class="w-full p-2 border border-gray-300 rounded-xl bg-white">
+          <option value="">Select category</option>
+          <option value="electronics" ${selectedCategory === "electronics" ? "selected" : ""}>Electronics</option>
+          <option value="collectibles" ${selectedCategory === "collectibles" ? "selected" : ""}>Collectibles</option>
+          <option value="antiques" ${selectedCategory === "antiques" ? "selected" : ""}>Antiques</option>
+          <option value="art" ${selectedCategory === "art" ? "selected" : ""}>Art</option>
+          <option value="toys" ${selectedCategory === "toys" ? "selected" : ""}>Toys</option>
+          <option value="books" ${selectedCategory === "books" ? "selected" : ""}>Books</option>
+          <option value="music" ${selectedCategory === "music" ? "selected" : ""}>Music</option>
+          <option value="clothing" ${selectedCategory === "clothing" ? "selected" : ""}>Clothing</option>
+          <option value="other" ${selectedCategory === "other" ? "selected" : ""}>Other</option>
+        </select>
+        <label class="block font-bold" for="edit-date">End Date:</label>
+        <input type="datetime-local" id="edit-date" value="${editEndsAt}" disabled class="w-full p-2 border border-gray-300 rounded-xl bg-gray-100 text-gray-500 cursor-not-allowed">
+        <p class="text-xs text-gray-500">End date cannot be changed after listing is created.</p>
         <label class="block font-bold">Images:</label>
         <div id="edit-images-container" class="space-y-2">
           ${validMedia.length > 0 ? validMedia.map((item) => `

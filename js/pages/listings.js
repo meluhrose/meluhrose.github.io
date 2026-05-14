@@ -1,22 +1,32 @@
 import { fetchListings } from "../api/listings.js";
 import { renderListingCard } from "../ui/renderListingCard.js";
 import { startCountdown } from "../utils/formatDate.js";
-import { searchListings } from "../events/listingEvents.js";
-import { initFilterDropdown } from "../events/listingEvents.js";
+import { initFilterDropdown, searchListings } from "../events/filterEvents.js";
 
 let currentPage = 1;
 const listingsPerPage = 20;
 
 export let allListings = [];
 let searchQuery = "";
+let selectedCategories = [];
 let searchListenerBound = false;
+let filterListenerBound = false;
 
 function getFilteredListings() {
-	if (!searchQuery) {
-		return allListings;
-	}
-
 	return allListings.filter((listing) => {
+		const listingCategory = (listing.category || "other").toLowerCase();
+		const matchesCategory =
+			selectedCategories.length === 0 ||
+			selectedCategories.includes(listingCategory);
+
+		if (!matchesCategory) {
+			return false;
+		}
+
+		if (!searchQuery) {
+			return true;
+		}
+
 		const query = searchQuery.toLowerCase();
 		const title = listing.title?.toLowerCase() || "";
 		const description = listing.description?.toLowerCase() || "";
@@ -67,6 +77,12 @@ function handleListingsSearch(event) {
 	renderListings();
 }
 
+function handleListingsFilterChange(event) {
+	selectedCategories = event?.detail?.categories || [];
+	currentPage = 1;
+	renderListings();
+}
+
 export async function listingsPage() {
 	const app = document.getElementById("app");
 
@@ -83,7 +99,7 @@ export async function listingsPage() {
 					<svg style="width:18px;height:18px;flex-shrink:0" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M32 64C19.1 64 7.4 71.8 2.4 83.8S.2 109.5 9.4 118.6L192 301.3 192 416c0 8.5 3.4 16.6 9.4 22.6l64 64c9.2 9.2 22.9 11.9 34.9 6.9S320 492.9 320 480l0-178.7 182.6-182.6c9.2-9.2 11.9-22.9 6.9-34.9S492.9 64 480 64L32 64z"/></svg>
 				</button>
 				<div id="filter-dropdown" class="hidden absolute left-0 top-8 z-10 bg-white border border-gray-200 rounded-3xl shadow-md p-4 min-w-64">
-					<label class="block text-md font-syncopate font-bold mb-3">CATEGORIES</label>
+					<label class="block text-md font-syncopate uppercase font-bold mb-3">Category</label>
 					<div id="category-checkboxes" class="space-y-2 mb-4">
 						<label class="flex items-center gap-2 cursor-pointer">
 							<input type="checkbox" value="electronics" class="category-filter-checkbox" />
@@ -151,10 +167,16 @@ export async function listingsPage() {
 
 	searchQuery = "";
 	currentPage = 1;
+	selectedCategories = [];
 
 	if (!searchListenerBound) {
 		window.addEventListener("listings-search", handleListingsSearch);
 		searchListenerBound = true;
+	}
+
+	if (!filterListenerBound) {
+		window.addEventListener("listings-filter-change", handleListingsFilterChange);
+		filterListenerBound = true;
 	}
 
 	await loadListings();

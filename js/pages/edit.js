@@ -26,20 +26,22 @@ export async function editPage(id) {
                 <label for="date" class="block font-bold">End Date:</label>
                 <input type="datetime-local" id="date" name="date" value="${new Date(listing.endsAt).toISOString().slice(0, 16)}" required class="w-full p-2 border border-gray-300 rounded-xl">
                 <label for="category" class="block font-bold">Category:</label>
-		<select id="category" name="category" required class="w-full p-2 border border-gray-300 border-radius rounded-3xl bg-white">
-			<option value="">Select category</option>
-            <option value="electronics" ${selectedCategory === "electronics" ? "selected" : ""}>Electronics</option>
-            <option value="collectibles" ${selectedCategory === "collectibles" ? "selected" : ""}>Collectibles</option>
-            <option value="antiques" ${selectedCategory === "antiques" ? "selected" : ""}>Antiques</option>
-            <option value="art" ${selectedCategory === "art" ? "selected" : ""}>Art</option>
-            <option value="toys" ${selectedCategory === "toys" ? "selected" : ""}>Toys</option>
-            <option value="books" ${selectedCategory === "books" ? "selected" : ""}>Books</option>
-            <option value="music" ${selectedCategory === "music" ? "selected" : ""}>Music</option>
-            <option value="clothing" ${selectedCategory === "clothing" ? "selected" : ""}>Clothing</option>
-            <option value="other" ${selectedCategory === "other" ? "selected" : ""}>Other</option>
-		</select> 
+                
+                <select id="category" name="category" required class="w-full p-2 border border-gray-300 border-radius rounded-3xl bg-white">
+                <option value="">Select category</option>
+                <option value="electronics" ${selectedCategory === "electronics" ? "selected" : ""}>Electronics</option>
+                <option value="collectibles" ${selectedCategory === "collectibles" ? "selected" : ""}>Collectibles</option>
+                <option value="antiques" ${selectedCategory === "antiques" ? "selected" : ""}>Antiques</option>
+                <option value="art" ${selectedCategory === "art" ? "selected" : ""}>Art</option>
+                <option value="toys" ${selectedCategory === "toys" ? "selected" : ""}>Toys</option>
+                <option value="books" ${selectedCategory === "books" ? "selected" : ""}>Books</option>
+                <option value="music" ${selectedCategory === "music" ? "selected" : ""}>Music</option>
+                <option value="clothing" ${selectedCategory === "clothing" ? "selected" : ""}>Clothing</option>
+                <option value="other" ${selectedCategory === "other" ? "selected" : ""}>Other</option>
+		        </select> 
+                
                 <label for="image" class="block font-bold">Image URL:</label>
-                <input type="url" id="image" name="image" value="${image}" class="w-full p-2 border border-gray-300 rounded-xl">
+                <input type="url" id="image" name="image" value="${image}" class="w-full p-2 rounded-3xl">
                 <button type="submit" class="cta-button w-full">SAVE CHANGES</button>
                 <p id="error-message" class="text-sm text-center text-red-500"></p>
             </form>

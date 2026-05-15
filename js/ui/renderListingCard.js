@@ -12,10 +12,10 @@ export function renderListingCard(listing) {
   const currentBidLabel = hasCurrentBid ? `${listing.currentBid} NOK` : "N/A";
 
   return `
-    <a href="#/listing/${listing.id}" class="listing-item block cursor-pointer rounded-xl shadow overflow-hidden bg-white" data-title="${listing.title}" data-bids="${bids}" data-ends-at="${listing.endsAt}" data-created-at="${listing.createdAt || ""}" data-index="${renderIndex}" data-category="${category}">
+    <a href="#/listing/${listing.id}" class="listing-item block cursor-pointer rounded-3xl shadow overflow-hidden bg-white hover:shadow-xl transition-shadow" data-title="${listing.title}" data-bids="${bids}" data-ends-at="${listing.endsAt}" data-created-at="${listing.createdAt || ""}" data-index="${renderIndex}" data-category="${category}">
 
       <img src="${image}" alt="${alt}" 
-        class="block w-full h-56 object-cover">
+        class="block w-full h-56 object-cover rounded-t-3xl">
 
       <div class="p-4 flex flex-col">
       <h2 class="font-bold text-lg text-left mb-2">${listing.title}</h2>

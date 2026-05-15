@@ -1,5 +1,6 @@
 import { router } from "./router.js";
-import { clearToken, clearUser, clearApiKey, getToken, getUser } from "./utils/storage.js";
+import { getUser } from "./utils/storage.js";
+import { isAuthenticated, logoutAndRedirect } from "./utils/authGuard.js";
 
 let hasBoundGlobalMenuClose = false;
 
@@ -53,41 +54,62 @@ function setupProfileMenuHandlers() {
 		return;
 	}
 
+	const menuLinks = profileMenu.querySelectorAll("a");
+
 	profileMenuButton.onclick = (event) => {
 		event.stopPropagation();
+
 		const isHidden = profileMenu.classList.contains("hidden");
+
 		profileMenu.classList.toggle("hidden");
-		profileMenuButton.setAttribute("aria-expanded", String(isHidden));
+
+		profileMenuButton.setAttribute(
+			"aria-expanded",
+			String(isHidden)
+		);
 	};
+
+	menuLinks.forEach((link) => {
+		link.addEventListener("click", () => {
+			closeProfileMenu();
+		});
+	});
 
 	if (!hasBoundGlobalMenuClose) {
 		document.addEventListener("click", (event) => {
+			const profileMenu = document.getElementById("profile-menu");
+
+			const profileMenuButton = document.getElementById(
+				"profile-menu-button"
+			);
+
+			if (!profileMenu || !profileMenuButton) {
+				return;
+			}
+
 			if (
-	!profileMenu.classList.contains("hidden") &&
-	!profileMenu.contains(event.target) &&
-	!profileMenuButton.contains(event.target)
-) {
-	closeProfileMenu();
-}
+				!profileMenu.classList.contains("hidden") &&
+				!profileMenu.contains(event.target) &&
+				!profileMenuButton.contains(event.target)
+			) {
 				closeProfileMenu();
-		}	);
+			}
+		});
+
 		hasBoundGlobalMenuClose = true;
 	}
 
 	logoutButton.onclick = () => {
-		clearToken();
-		clearUser();
-		clearApiKey();
 		closeProfileMenu();
 		updateNavbar();
-		window.location.hash = "#/login";
+		logoutAndRedirect("#/login");
 	};
 }
 
 function updateNavbar() {
 	const guestNav = document.getElementById("guest-nav");
 	const userNav = document.getElementById("user-nav");
-	const isLoggedIn = Boolean(getToken() && getUser());
+	const isLoggedIn = isAuthenticated();
 
 	if (!guestNav || !userNav) {
 		return;
@@ -109,9 +131,13 @@ function updateNavbar() {
 
 export { updateNavbar };
 
-window.addEventListener("load", async () => {
+async function initializeApp() {
 	await router();
 	updateNavbar();
+}
+
+window.addEventListener("load", async () => {
+	await initializeApp();
 });
 
 window.addEventListener("hashchange", async () => {

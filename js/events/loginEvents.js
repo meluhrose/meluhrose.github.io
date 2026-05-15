@@ -2,6 +2,7 @@ import { loginUser } from "../api/auth.js";
 import { fetchProfile } from "../api/profiles.js";
 import { saveUser, getUser } from "../utils/storage.js";
 import { updateNavbar } from "../main.js";
+import { showMessage } from "../ui/showMessage.js";
 
 export function handleLogin() {
 	const form = document.getElementById("login-form");
@@ -13,23 +14,34 @@ export function handleLogin() {
 		const email = document.getElementById("email").value.trim();
 		const password = document.getElementById("password").value;
 
+		if (errorMessage) {
+			errorMessage.textContent = "";
+		}
+
 		try {
 			await loginUser({ email, password });
-			
-			// Fetch Profile after login
+			showMessage("Login successful!", "success", 900);
+			updateNavbar();
+			window.location.hash = "#/listings";
+
+			// Enrich stored user profile without blocking navigation.
 			const user = getUser();
 			if (user?.name) {
-				const profileResult = await fetchProfile(user.name);
-				if (profileResult?.data) {
-					saveUser(profileResult.data);
-				}
+				fetchProfile(user.name)
+					.then((profileResult) => {
+						if (profileResult?.data) {
+							saveUser(profileResult.data);
+							updateNavbar();
+						}
+					})
+					.catch((profileError) => {
+						console.error("Unable to refresh profile after login:", profileError);
+					});
 			}
-			
-			updateNavbar();
-			
-			window.location.hash = "#/listings";
 		} catch (error) {
-			errorMessage.textContent = error.message;
+			if (errorMessage) {
+				errorMessage.textContent = error.message || "Login failed.";
+			}
 		}
 	});
 }

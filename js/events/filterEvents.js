@@ -1,5 +1,4 @@
 // Manages filter dropdown, search input, and sorting for listings page
-
 let selectedCategories = [];
 
 function emitFilterUpdate() {
@@ -80,41 +79,6 @@ export function clearSearch() {
 	});
 }
 
- function sortCards(sortValue) {
-	const listingGrid = document.getElementById("listing-grid");
-
-	if (!listingGrid) {
-		return;
-	}
-
-	const cards = Array.from(listingGrid.querySelectorAll(".listing-item"));
-
-	cards.sort((a, b) => {
-		if (sortValue === "ending-soon") {
-			return new Date(a.dataset.endsAt).getTime() - new Date(b.dataset.endsAt).getTime();
-		}
-
-		if (sortValue === "highest-bids") {
-			return Number(b.dataset.bids || 0) - Number(a.dataset.bids || 0);
-		}
-
-		if (sortValue === "lowest-bids") {
-			return Number(a.dataset.bids || 0) - Number(b.dataset.bids || 0);
-		}
-
-		const aCreated = new Date(a.dataset.createdAt || 0).getTime();
-		const bCreated = new Date(b.dataset.createdAt || 0).getTime();
-
-		if (aCreated !== bCreated) {
-			return bCreated - aCreated;
-		}
-
-		return Number(a.dataset.index || 0) - Number(b.dataset.index || 0);
-	});
-
-	cards.forEach((card) => listingGrid.appendChild(card));
-}
-
 export function initFilterDropdown() {
 	const filterToggle = document.getElementById("filter-toggle");
 	const filterDropdown = document.getElementById("filter-dropdown");
@@ -154,7 +118,13 @@ export function initFilterDropdown() {
 
 	if (sortSelect) {
 		sortSelect.addEventListener("change", () => {
-			sortCards(sortSelect.value);
+			window.dispatchEvent(
+				new CustomEvent("listings-sort-change", {
+					detail: {
+						sort: sortSelect.value
+					}
+				})
+			);
 		});
 	}
 

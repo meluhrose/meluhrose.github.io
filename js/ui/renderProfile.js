@@ -16,7 +16,7 @@ export function renderProfile(profile) {
     <div class="max-w-6xl mx-auto p-6">
 
       <div class="relative mb-8">
-        <img src="${banner}" alt="Banner" class="w-full h-56 object-cover rounded-3xl border border-gray-200">
+        <img src="${banner}" alt="Banner" class="w-full h-56 object-cover object-[center_20%] rounded-3xl">
 
         <div class="sm:block absolute -bottom-14 left-6">
           <img src="${avatar}" alt="${profile.name}" class="w-28 h-28 rounded-full border-4 primary-color object-cover">
@@ -59,14 +59,14 @@ export function renderProfile(profile) {
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
-        <div class="container border border-gray-200 rounded-3xl p-6">
+        <div class="container rounded-3xl p-6">
           <h2 class="text-xl font-bold font-syncopate mb-4">LISTINGS</h2>
 
           <div class="space-y-3">
             ${listings.length === 0
               ? `<p>No listings yet.</p>`
               : listings.map((listing) => `
-                <a href="#/listing/${listing.id}" class="block bg-white font-bold rounded-2xl p-4">
+                <a href="#/listing/${listing.id}" class="block bg-white font-bold rounded-3xl p-4 hover:shadow-md transition-shadow">
                   ${listing.title}
                 </a>
               `).join("")
@@ -74,7 +74,7 @@ export function renderProfile(profile) {
           </div>
         </div>
 
-        <div class="container border border-gray-200 rounded-3xl p-6">
+        <div class="container rounded-3xl p-6">
           <h2 class="text-xl font-bold font-syncopate mb-1">BID HISTORY</h2>
 
           <div class="space-y-3">
@@ -95,10 +95,10 @@ export function renderProfile(profile) {
                 `;
 
                 return ` ${listingId? `
-                  <a href="#/listing/${listingId}" class="block bg-white rounded-2xl p-4 flex items-start justify-between gap-3 hover:shadow-md transition-shadow">${bidCardContent}</a>
+                  <a href="#/listing/${listingId}" class="block bg-white rounded-3xl p-4 flex items-start justify-between gap-3 hover:shadow-md transition-shadow">${bidCardContent}</a>
                   `
                   : `
-      <div class="bg-white rounded-2xl p-4 flex items-start justify-between gap-3">
+      <div class="bg-white rounded-3xl p-4 flex items-start justify-between gap-3">
         ${bidCardContent}
       </div>
     `}

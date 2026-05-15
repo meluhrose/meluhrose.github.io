@@ -11,7 +11,10 @@ export async function registerUser({name, email, password}) {
   });
   const data = await response.json();
   if (!response.ok) {
-    throw new Error(data.errors?.[0]?.message || data.message || "Failed to register");
+        const error = new Error(data.errors?.[0]?.message || data.message || "Failed to register");
+        error.data = data;
+        error.status = response.status;
+        throw error;
   }
     return data;
 }
@@ -26,7 +29,10 @@ export async function loginUser({email, password}) {
     });
     const data = await response.json();
     if (!response.ok) {
-        throw new Error(data.errors?.[0]?.message || data.message || "Failed to login");
+        const error = new Error(data.errors?.[0]?.message || data.message || "Failed to login");
+        error.data = data;
+        error.status = response.status;
+        throw error;
     }
     saveToken(data.data.accessToken);
     saveUser(data.data);
@@ -42,7 +48,10 @@ export async function loginUser({email, password}) {
     });
     const apiKeyData = await apiKeyResponse.json();
     if (!apiKeyResponse.ok) {
-        throw new Error(apiKeyData.errors?.[0]?.message || apiKeyData.message || "Failed to create API key");
+        const error = new Error(apiKeyData.errors?.[0]?.message || apiKeyData.message || "Failed to create API key");
+        error.data = apiKeyData;
+        error.status = apiKeyResponse.status;
+        throw error;
     }
     saveApiKey(apiKeyData.data.key);
 

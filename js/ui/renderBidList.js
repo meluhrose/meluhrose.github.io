@@ -8,10 +8,10 @@ export function renderBidHistory(bids) {
   return `
     <ul class="space-y-3">
       ${bids.map((bid) => `
-        <li class="bg-white border border-gray-200 rounded-xl p-4 flex justify-between items-center gap-4">
+        <li class="bg-white rounded-3xl p-4 flex justify-between items-center gap-4">
           <div class="flex items-center gap-3 min-w-0">
             ${bid.bidder?.avatar?.url
-              ? `<img src="${bid.bidder.avatar.url}" alt="${bid.bidder?.name || "Bidder"}'s avatar" class="w-8 h-8 rounded-full object-cover border border-gray-200">`
+              ? `<img src="${bid.bidder.avatar.url}" alt="${bid.bidder?.name || "Bidder"}'s avatar" class="w-8 h-8 rounded-full object-cover">`
               : `<div class="w-8 h-8 rounded-full bg-gray-300 flex-shrink-0"></div>`}
             <div class="min-w-0">
               <p class="font-semibold text-sm truncate">${bid.bidder?.name || "Unknown Bidder"}</p>

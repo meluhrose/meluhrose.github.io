@@ -79,7 +79,7 @@ export function renderListingDetail(listing) {
             </div>
 
             <form id="bid-form" class="mb-6 flex flex-col gap-3" novalidate data-min-bid="${minBidAmount}">
-              <input type="number" id="bid-amount" min="${minBidAmount}" step="1" ${canBid ? "" : "disabled"} placeholder="Your bid in NOK" class="w-full p-2 border border-gray-300 rounded-xl mt-4 mb-1">
+              <input type="number" id="bid-amount" min="${minBidAmount}" step="1" ${canBid ? "" : "disabled"} placeholder="Your bid in NOK" class="w-full p-2 rounded-3xl mt-4 mb-1">
               <button id="place-bid-btn" type="submit" class="cta-button w-full" ${canBid ? "" : "disabled"}>Bid</button>
               <p id="bid-error" class="text-sm text-center text-red-500 min-h-5"></p>
               ${!currentUser
@@ -92,7 +92,7 @@ export function renderListingDetail(listing) {
           </div>
         </div>
 
-        <div class="container flex flex-col border border-2 border-gray-200 rounded-3xl p-6 w-full max-w-xl order-3 lg:order-none">
+        <div class="container flex flex-col rounded-3xl p-6 w-full max-w-xl order-3 lg:order-none">
           <h2 class="text-2xl font-syncopate uppercase mb-4">Bid History</h2>
           <div class="max-h-80 overflow-y-auto pr-1">
             ${sortedBids.length === 0
@@ -111,11 +111,11 @@ export function renderListingDetail(listing) {
       <h2 class="text-xl font-syncopate uppercase font-bold mb-4">Edit Listing</h2>
       <form id="edit-listing-form" class="space-y-4">
         <label class="block font-bold">Title:</label>
-        <input type="text" id="edit-title" value="${listing.title.replace(/"/g, '&quot;')}" required class="w-full p-2 border border-gray-300 rounded-xl">
+        <input type="text" id="edit-title" value="${listing.title.replace(/"/g, '&quot;')}" required class="w-full p-2 rounded-3xl">
         <label class="block font-bold">Description:</label>
-        <textarea id="edit-description" class="w-full h-24 p-2 border border-gray-300 rounded-xl">${listing.description || ""}</textarea>
+        <textarea id="edit-description" class="w-full h-24 p-2 rounded-3xl">${listing.description || ""}</textarea>
         <label class="block font-bold" for="edit-category">Category:</label>
-        <select id="edit-category" required class="w-full p-2 border border-gray-300 rounded-xl bg-white">
+        <select id="edit-category" required class="w-full p-2 rounded-3xl bg-white">
           <option value="">Select category</option>
           <option value="electronics" ${selectedCategory === "electronics" ? "selected" : ""}>Electronics</option>
           <option value="collectibles" ${selectedCategory === "collectibles" ? "selected" : ""}>Collectibles</option>
@@ -128,18 +128,18 @@ export function renderListingDetail(listing) {
           <option value="other" ${selectedCategory === "other" ? "selected" : ""}>Other</option>
         </select>
         <label class="block font-bold" for="edit-date">End Date:</label>
-        <input type="datetime-local" id="edit-date" value="${editEndsAt}" disabled class="w-full p-2 border border-gray-300 rounded-xl bg-gray-100 text-gray-500 cursor-not-allowed">
+        <input type="datetime-local" id="edit-date" value="${editEndsAt}" disabled class="w-full p-2 rounded-3xl bg-gray-100 text-gray-500 cursor-not-allowed">
         <p class="text-xs text-gray-500">End date cannot be changed after listing is created.</p>
         <label class="block font-bold">Images:</label>
         <div id="edit-images-container" class="space-y-2">
           ${validMedia.length > 0 ? validMedia.map((item) => `
             <div class="flex gap-2 edit-image-url-group">
-              <input type="url" value="${item.url}" class="edit-image-url flex-1 p-2 border border-gray-300 rounded-xl">
+              <input type="url" value="${item.url}" class="edit-image-url flex-1 p-2 rounded-3xl">
               <button type="button" class="remove-edit-image-btn font-muted-color font-syncopate">X</button>
             </div>
           `).join("") : `
             <div class="flex gap-2 edit-image-url-group">
-              <input type="url" placeholder="https://example.com/image.jpg" class="edit-image-url flex-1 p-2 border border-gray-300 rounded-xl">
+              <input type="url" placeholder="https://example.com/image.jpg" class="edit-image-url flex-1 p-2 rounded-3xl">
               <button type="button" class="remove-edit-image-btn font-muted-color font-syncopate" style="display:none;">X</button>
             </div>
           `}

@@ -1,6 +1,7 @@
 import { fetchProfile, fetchProfileBids } from "../api/profiles.js";
 import { fetchListingById } from "../api/listings.js";
-import { getUser, saveUser } from "../utils/storage.js";
+import { saveUser } from "../utils/storage.js";
+import { getRequiredUser } from "../utils/authGuard.js";
 import { getBidListingId, getBidListingTitle } from "../utils/bidHelpers.js";
 import { renderProfile } from "../ui/renderProfile.js";
 import { initProfileEvents } from "../events/profileEvents.js";
@@ -8,10 +9,9 @@ import { initProfileEvents } from "../events/profileEvents.js";
 export async function profilePage() {
   const app = document.getElementById("app");
 
-  const currentUser = getUser();
+  const currentUser = getRequiredUser("#/login");
 
-  if (!currentUser?.name) {
-    window.location.hash = "#/login";
+  if (!currentUser) {
     return;
   }
 

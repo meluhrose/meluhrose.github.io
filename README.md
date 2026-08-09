@@ -1,4 +1,4 @@
-# Semester_project_2: CryptBid💎
+# CryptBid💎
 
 CryptBid is a responsive online auction platform designed to provide users with a modern and interactive bidding experience. Users can browse available listings, search and filter auctions, place bids on items, create and manage their own listings, and customise their user profiles. The application focuses on responsive design, smooth navigation, and an intuitive user experience across both desktop and mobile devices.
 
@@ -29,7 +29,6 @@ CryptBid is a responsive online auction platform designed to provide users with 
 - Create a listing with an option to edit or delete listing.
 - Place bids on listings 
 
----
 
 ## Built With🛠
 
@@ -40,7 +39,6 @@ CryptBid is a responsive online auction platform designed to provide users with 
 - Font Awesome Icons
 - Google Fonts (Syncopate & Familjen Grotesk)
 
----
 
 ## Installation 
 
@@ -79,12 +77,11 @@ Figma prototype:
 
 [Mobile Prototype]( https://www.figma.com/proto/fpOSphPmfxbgdhETPmWmXP/Semester-Project-2?node-id=144-470&t=tT1x3cXWPacZNp1L-1&starting-point-node-id=144%3A469)
 
----
 
 
 ## Author🤍
 
-Milagros Vasshus
+Mila Cacho
 
 E-mail: meluhrose@gmail.com
 
